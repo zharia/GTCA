@@ -123,8 +123,15 @@ Living research notebook for GTCA 4.4. Preserve failed ideas and counterexamples
 
 ## Next work
 
-The next substantive task is the agency functional. Begin with a property specification independent of any preferred scalar measure: domain, non-negativity, invariance/covariance, monotonicity conditions, continuity or semicontinuity, compositional behaviour, robustness and sensitivity to constraints. Compare reachable volume with topology/connectivity, controllability, task-relevant option quality and robust reachable subsets. Then test counterexamples and determine exactly when the local upper-Dini inequality is meaningful. Do not resolve the open `N` or `i` notation by guesswork; those require an explicit mathematical choice.
+**Scope is fixed to the GTCA 4.4 problem statement.** The next work is consolidation and falsification, not the addition of new theoretical domains.
 
+1. Audit the existing agency constructions against simple counterexamples. Retain only distinctions required to avoid a demonstrated category error.
+2. Decide whether the policy-quotient construction is useful as a bounded operational model. Do not promote it to the definition of agency.
+3. Clarify the thesis's existing agency-preservation inequality: establish its assumptions and actual implication before proposing any replacement.
+4. Test the core compatibility claim against a small number of discriminating examples, including divergent objectives with navigable interaction and aligned objectives with destructive interaction.
+5. Revise the core definition only where those tests expose a genuine defect.
+
+No universal agency scalar, exhaustive taxonomy, additional foundational layer or new application domain is a prerequisite. Unresolved questions may remain unresolved where the theory can state its limits honestly.
 
 ### 2026-12-18 — GTCA-specific symbol namespace
 
@@ -161,3 +168,11 @@ The next substantive task is the agency functional. Begin with a property specif
 - Explicitly distinguished option discovery (epistemic change) from option creation (change to system feasibility).
 - Prohibited collapsing these layers into a single score by default. Any later profile, partial order or scalarisation requires explicit typing and a declared purpose.
 - Added counterexample obligations for latent structural capacity, discoverability, knowledge without authority, unreflective control capability and collective options.
+
+
+### 2026-12-18 — Theoretical compression
+
+- Replaced the former open-ended next-work sequence with a bounded consolidation and falsification programme.
+- Set the scope to the existing GTCA 4.4 problem statement; new theoretical domains are not presumed.
+- The fundamental theory is now being treated as a concise kernel, with detailed ontology and research scaffolding subordinate to it.
+- No new mathematical construct, theorem or empirical claim is introduced.
