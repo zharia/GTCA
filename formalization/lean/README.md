@@ -74,15 +74,18 @@ hybrid-system details, a universal agency functional, or empirical
 identification of objectives and viability.
 
 The minimal `compatible` predicate remains a baseline. The navigation
-criterion is experimental and must not be silently promoted to the canonical
-definition. In particular, the current access countermodel establishes that
-structural potential and agent-relative realisability are different claims; it
-does not establish that an inaccessible route is practically usable.
+criterion is experimental and does not silently replace the canonical GTCA 4.4
+definition. Its access countermodel establishes that structural navigability
+can hold even when an agent neither knows of nor can execute the reconnection
+route. Under the adopted GTCA interpretation, that structural possibility is
+sufficient for structural compatibility when the declared viability and
+interaction conditions are met; epistemic and operational access do not gate
+that classification.
 
-Any stronger criterion must be derived from GTCA 4.4's existing commitment to
-viable future agency, with its temporal horizon and quantification explicit.
-Do not infer a theorem about real agents from a theorem about an instantiated
-model.
+The model still does not establish that the agents will discover or realise
+the route. That is a separate question about access and execution, not a reason
+to deny structural compatibility. Do not infer a theorem about real agents
+from a theorem about an instantiated model.
 
 ## Design rule
 
