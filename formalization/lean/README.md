@@ -129,3 +129,29 @@ is sufficient for the structural classification used here.
 Add a formal construct only when it captures an existing GTCA commitment or
 prevents a demonstrated category error. Prefer small theorems and explicit
 countermodels over a large formal vocabulary.
+
+
+## Domain instantiation: opposing robots in a single-lane passage
+
+`GTCA/Applications/SingleLanePassage.lean` instantiates the structural
+criterion in a finite zone-level robotics scenario:
+
+- Alpha approaches from the west and seeks the east exit.
+- Beta approaches from the east and seeks the west exit.
+- Alpha yields into a passing bay; Beta traverses the bottleneck; Alpha then
+  traverses.
+- Both enter distinct slots in a shared staging yard, preserving a possible
+  future joint coordination step.
+
+The Lean proofs establish that the declared opposing objectives are divergent,
+that the specified route preserves each robot's declared viability, that a
+future joint transition remains structurally available, and that the passage
+route keeps the robots in distinct zone slots.
+
+**Interpretation limit:** this is a finite graph abstraction, not a continuous
+robot model. The transition graph encodes the passage protocol; the viability
+predicate is supplied for this domain. No collision geometry, actuator
+dynamics, timing, disturbances, controller, physical reachability or empirical
+performance is certified. The example demonstrates how to instantiate the
+formal criterion; it does not validate GTCA's geometric friction statistic or
+the agency functional.
