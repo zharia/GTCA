@@ -180,3 +180,19 @@ These gaps are research tasks, not invitations to infer a convenient definition.
 - [Fundamental Theory](FUNDAMENTAL_THEORY.md): concise theory entry point.
 - [GTCA 4.4 Revised Thesis](../GTCA_4.4_Revised_Thesis.md): versioned source of the current formulation.
 - [Research Notes](../RESEARCH_NOTES.md): open questions, cautions and working hypotheses.
+
+
+## 13. Provisional agency-operational terms
+
+The following terms are used in the candidate construction in [Agency Functional](AGENCY_FUNCTIONAL.md), Sections 14–16. They are **provisional operational vocabulary**, not yet canonical GTCA definitions.
+
+| Term | Provisional meaning | Qualification |
+|---|---|---|
+| Admissible policy | A control-selection rule respecting the declared control set and information structure. | Policy class, regularity and information constraints are model-specific. |
+| Solution set | All trajectories admitted by the declared dynamics for an initial condition, policy and disturbance. | May contain multiple trajectories; existence and regularity must be established. |
+| Robustly feasible policy | A policy for which at least one solution exists for every declared disturbance and every such solution satisfies the constraints and terminal condition. | Universal quantification is relative to the declared disturbance set; not a probabilistic guarantee. |
+| Outcome partition | A declared partition of task outcomes into materially distinguishable classes. | Resolution and authority require justification and sensitivity analysis. |
+| Policy-equivalence relation | Equality of the outcome-partition signatures of two policies for every declared disturbance. | Candidate task-relative quotient; does not establish agent awareness or practical executability. |
+| Robust option space | The quotient of robustly feasible policies by the declared policy-equivalence relation. | Candidate object, not an agency functional. |
+
+These terms must retain their provisional status until the candidate construction has survived counterexample analysis and domain-specific operationalisation.
