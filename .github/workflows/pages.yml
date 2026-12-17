@@ -1,4 +1,5 @@
 name: Deploy GTCA website
+# Static Astro site; deploy the generated dist/ artifact.
 on:
   push:
     branches: [main]
