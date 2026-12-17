@@ -44,12 +44,13 @@ Every conclusion is conditional on its system boundary, abstraction, dynamics, c
 
 ## Analytical test
 
-A GTCA claim should answer four questions:
+A GTCA compatibility claim should answer three questions:
 
 1. What meaningful futures are structurally possible?
-2. Which of those futures are accessible to the agents, epistemically and operationally?
-3. How does interaction alter the futures that remain reachable and viable?
-4. Does the resulting change satisfy the declared agency-preservation criterion?
+2. How does interaction alter the futures that remain reachable and viable?
+3. Does the resulting change satisfy the declared agency-preservation criterion?
+
+Epistemic and operational access may be examined when considering whether a structurally compatible route can be discovered or realised. They do not gate the structural compatibility judgement.
 
 If a proposed construct does not improve the precision, explanatory power or predictive utility of these answers, it does not belong in the core theory.
 
