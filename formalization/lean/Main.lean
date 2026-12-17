@@ -10,3 +10,4 @@ def main : IO Unit := do
   IO.println "4. Local compatibility does not guarantee persistent viability."
   IO.println "5. Separate escape can preserve future cooperation."
   IO.println "6. Separate survival without reconnection is insufficient."
+  IO.println "7. Structural reconnection need not be known or executable by an agent."
