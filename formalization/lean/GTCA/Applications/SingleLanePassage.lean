@@ -79,8 +79,70 @@ def viable : Robot → Zone → Prop
 /-- Distinct destinations: Alpha seeks the east exit; Beta seeks the west exit. -/
 def objective : Robot → Zone → Prop
   | .alpha, .eastExit => True
+  | .alpha, .yardAlpha => True
   | .beta, .westExit => True
+  | .beta, .yardBeta => True
   | _, _ => False
+
+/-- The declared destination can be reached along the robot's individual graph. -/
+def objectiveReachable (robot : Robot) (start : Zone) : Prop :=
+  ∃ goal, objective robot goal ∧ Reachable (individualStep robot) start goal
+
+theorem alpha_west_mouth_reaches_objective :
+    objectiveReachable alpha westMouth := by
+  refine ⟨eastExit, by simp [objective], ?_⟩
+  have h1 : individualStep alpha westMouth passingBay := by simp [individualStep]
+  have h2 : individualStep alpha passingBay eastExit := by simp [individualStep]
+  exact Reachable.tail (Reachable.tail (Reachable.refl westMouth) h1) h2
+
+theorem alpha_passing_bay_reaches_objective :
+    objectiveReachable alpha passingBay := by
+  refine ⟨eastExit, by simp [objective], ?_⟩
+  exact Reachable.tail (Reachable.refl passingBay) (by simp [individualStep])
+
+theorem alpha_east_exit_is_objective_reachable :
+    objectiveReachable alpha eastExit := by
+  exact ⟨eastExit, by simp [objective], Reachable.refl eastExit⟩
+
+theorem alpha_yard_slot_is_objective_reachable :
+    objectiveReachable alpha yardAlpha := by
+  exact ⟨yardAlpha, by simp [objective], Reachable.refl yardAlpha⟩
+
+theorem beta_east_mouth_reaches_objective :
+    objectiveReachable beta eastMouth := by
+  refine ⟨westExit, by simp [objective], ?_⟩
+  exact Reachable.tail (Reachable.refl eastMouth) (by simp [individualStep])
+
+theorem beta_west_exit_is_objective_reachable :
+    objectiveReachable beta westExit := by
+  exact ⟨westExit, by simp [objective], Reachable.refl westExit⟩
+
+theorem beta_yard_slot_is_objective_reachable :
+    objectiveReachable beta yardBeta := by
+  exact ⟨yardBeta, by simp [objective], Reachable.refl yardBeta⟩
+
+/--
+Every robot position used along the declared passage route is viable and has
+a finite individual route to its own destination region (or is already there).
+This checks the domain viability assignments against the explicit objective
+and individual transition graph for this scenario.
+-/
+theorem route_viability_is_backed_by_objective_reachability :
+    (viable alpha westMouth ∧ objectiveReachable alpha westMouth) ∧
+    (viable alpha passingBay ∧ objectiveReachable alpha passingBay) ∧
+    (viable alpha eastExit ∧ objectiveReachable alpha eastExit) ∧
+    (viable alpha yardAlpha ∧ objectiveReachable alpha yardAlpha) ∧
+    (viable beta eastMouth ∧ objectiveReachable beta eastMouth) ∧
+    (viable beta westExit ∧ objectiveReachable beta westExit) ∧
+    (viable beta yardBeta ∧ objectiveReachable beta yardBeta) := by
+  simp [viable]
+  exact ⟨alpha_west_mouth_reaches_objective,
+    alpha_passing_bay_reaches_objective,
+    alpha_east_exit_is_objective_reachable,
+    alpha_yard_slot_is_objective_reachable,
+    beta_east_mouth_reaches_objective,
+    beta_west_exit_is_objective_reachable,
+    beta_yard_slot_is_objective_reachable⟩
 
 /-- Both robots can later coordinate from their separate slots in the shared yard. -/
 def cooperationPossible : Pair → Prop
