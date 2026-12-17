@@ -7,6 +7,8 @@ This roadmap consolidates the outstanding work identified in the thesis, fundame
 
 **Scope constraint:** This programme formalises and tests the existing GTCA 4.4 problem statement; it is not a mandate to expand the theory into every adjacent field. New constructs or domains require a demonstrated need arising from a failure of the current core. Lower-priority application work is optional and must not be mistaken for foundational scope.
 
+**Formal test surface:** A dependency-free Lean 4 application now captures the minimal semantic core and counterexamples. Its proofs validate the formal definitions and examples only; they do not certify empirical models or settle the agency functional.
+
 ## Guiding principles
 
 1. Formalise before extending.
