@@ -1,4 +1,5 @@
 import GTCA.Examples
+import GTCA.NavigationExamples
 
 def main : IO Unit := do
   IO.println "GTCA Lean 4 formalisation"
@@ -7,3 +8,5 @@ def main : IO Unit := do
   IO.println "2. Aligned objectives can be incompatible."
   IO.println "3. Structural possibilities can remain inaccessible to an agent."
   IO.println "4. Local compatibility does not guarantee persistent viability."
+  IO.println "5. Separate escape can preserve future cooperation."
+  IO.println "6. Separate survival without reconnection is insufficient."
