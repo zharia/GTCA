@@ -92,14 +92,15 @@ GTCA/Examples.lean proves:
 
 GTCA/NavigationExamples.lean proves:
 
-1. separate escape can preserve both agents' viability and a future joint route;
+1. divergent objective predicates do not prevent structural compatibility;
+2. separate escape can preserve both agents' viability and a future joint route;
 2. joint escape can do the same;
-3. one agent can escape independently before a joint transition brings the
+4. one agent can escape independently before a joint transition brings the
    other alongside;
-4. acquired viability cannot be destroyed by a later escape transition;
-5. separate survival without any structurally possible reconnection is
+5. acquired viability cannot be destroyed by a later escape transition;
+6. separate survival without any structurally possible reconnection is
    insufficient under this criterion;
-6. structural navigability does not imply epistemic or operational access.
+7. structural navigability does not imply epistemic or operational access.
 
 These are proofs about explicit finite models, not empirical claims about
 real agents.
