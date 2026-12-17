@@ -2,6 +2,10 @@
 
 **Fundamental proposition: Compatibility is not alignment. It is navigable difference.**
 
+## Core ontology
+
+The typed conceptual vocabulary, entity relations, dependency structure and unresolved foundational definitions are specified in the [GTCA Core Ontology](CORE_ONTOLOGY.md). The ontology clarifies the conceptual architecture; it does not turn provisional constructs into established mathematical results.
+
 ## Definition
 
 **Geometric Theory of Compatible Agency (GTCA)** is a framework for analysing whether distinct agents, possessing potentially divergent objectives, can navigate a shared possibility space while preserving sufficient viable future agency for their interaction to remain compatible.
