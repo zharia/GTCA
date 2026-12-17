@@ -94,10 +94,12 @@ GTCA/NavigationExamples.lean proves:
 
 1. separate escape can preserve both agents' viability and a future joint route;
 2. joint escape can do the same;
-3. acquired viability cannot be destroyed by a later escape transition;
-4. separate survival without any structurally possible reconnection is
+3. one agent can escape independently before a joint transition brings the
+   other alongside;
+4. acquired viability cannot be destroyed by a later escape transition;
+5. separate survival without any structurally possible reconnection is
    insufficient under this criterion;
-5. structural navigability does not imply epistemic or operational access.
+6. structural navigability does not imply epistemic or operational access.
 
 These are proofs about explicit finite models, not empirical claims about
 real agents.
