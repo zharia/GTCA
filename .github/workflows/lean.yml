@@ -1,0 +1,29 @@
+name: Lean 4 formalisation
+
+on:
+  push:
+    paths:
+      - "formalization/lean/**"
+      - ".github/workflows/lean.yml"
+  pull_request:
+    paths:
+      - "formalization/lean/**"
+      - ".github/workflows/lean.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build GTCA Lean application
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Lean and build
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formalization/lean
+          use-mathlib-cache: false
