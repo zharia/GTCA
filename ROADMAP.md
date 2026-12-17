@@ -16,6 +16,7 @@ This roadmap consolidates the outstanding work identified in the thesis, fundame
 
 ## Priority 0 — Research substrate and traceability
 
+- [x] Establish the initial core ontology and typed conceptual vocabulary ([CORE_ONTOLOGY.md](docs/CORE_ONTOLOGY.md)).
 - [ ] Create a mathematical glossary and notation register.
 - [ ] Record symbols, domains, units, sign conventions, regularity assumptions and version provenance.
 - [ ] Create a claim register mapping each substantive thesis claim to epistemic status, assumptions and supporting source or derivation.
