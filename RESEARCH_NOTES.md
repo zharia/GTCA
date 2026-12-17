@@ -134,3 +134,20 @@ The next substantive task is the agency functional. Begin with a property specif
 - Preserved conventional mathematical notation and existing 4.4 symbol meanings; no thesis equation was renamed or changed.
 - Added uniqueness, typing, versioning and rendering requirements. Assignments remain provisional pending formal construct definitions and acceptance.
 - No mathematical theorem or empirical validation is claimed.
+
+
+### 2026-12-18 — Candidate policy-based agency operationalisation
+
+- Extended the agency research specification with a typed model record for state, controls, disturbances, dynamics, constraints, information, outcomes and outcome mapping.
+- Defined a candidate robust-feasible policy set with explicit universal disturbance quantification, non-empty solution requirements, path constraints and an optional terminal/continuation set.
+- Proposed a task-relative equivalence relation over policies using signatures induced by a declared partition of the outcome space; the quotient is a candidate robust option space, not an agency functional.
+- Distinguished scalar preservation bounds from structured-profile preservation claims. The finite-horizon scalar inequality is stated directly; the existing thesis Dini expression remains a proof obligation and has not been rewritten.
+- Added provisional vocabulary to the glossary. No canonical agency functional, theorem, empirical validation or amendment to the 4.4 thesis is claimed.
+
+### Next formalisation sequence
+
+1. Attack the policy-quotient construction with counterexamples: redundant policies, hidden information, inaccessible choices, non-unique solutions, delayed collapse, disturbance-set misspecification and collective coupling.
+2. Decide whether the outcome partition is agent-relative, task-relative, observer-relative or explicitly multi-perspective.
+3. Determine which profile components admit a meaningful partial order and which remain incomparable.
+4. Resolve the exact preservation claim and its scalar/profile distinction before revising any thesis equation.
+5. Only then assess whether a scalar agency proxy can be justified for a bounded application.
