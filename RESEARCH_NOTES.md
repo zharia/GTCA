@@ -106,6 +106,13 @@ Living research notebook for GTCA 4.4. Preserve failed ideas and counterexamples
 - Linked the ontology from the README and Fundamental Theory; recorded the initial ontology milestone in the roadmap.
 - No new theorem, empirical validation or completed agency functional is claimed.
 
+### 2026-12-18 — Mathematical glossary and notation register
+- Added `docs/GLOSSARY.md` as the controlled vocabulary for GTCA 4.4, distinguishing thesis-defined, ontology-defined, conventional mathematical and unresolved terms.
+- Added `docs/NOTATION.md` as a symbol inventory with indicated types, domains, conventions, version provenance and explicit symbol collisions.
+- Recorded unresolved meanings rather than silently supplying definitions, including `I_A`, `N`, `i` in the pullback metric, `\chi`, `\alpha` and the friction one-form semantics.
+- Linked both registers from the README and Fundamental Theory; updated Priority 0 in the roadmap.
+- No equation was changed, no theorem was added, and no empirical validation is claimed.
+
 ## Next work
 
-Prioritise a rigorous mathematical glossary and notation register. Then expand the geometry and agency-measure bibliography. The next substantive technical task should formalise the agency functional: required properties, alternatives to raw reachable-set volume, and conditions under which the local Dini inequality is meaningful.
+The next substantive task is the agency functional. Begin with a property specification independent of any preferred scalar measure: domain, non-negativity, invariance/covariance, monotonicity conditions, continuity or semicontinuity, compositional behaviour, robustness and sensitivity to constraints. Compare reachable volume with topology/connectivity, controllability, task-relevant option quality and robust reachable subsets. Then test counterexamples and determine exactly when the local upper-Dini inequality is meaningful. Do not resolve the open `N` or `i` notation by guesswork; those require an explicit mathematical choice.
