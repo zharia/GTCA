@@ -196,3 +196,18 @@ The following terms are used in the candidate construction in [Agency Functional
 | Robust option space | The quotient of robustly feasible policies by the declared policy-equivalence relation. | Candidate object, not an agency functional. |
 
 These terms must retain their provisional status until the candidate construction has survived counterexample analysis and domain-specific operationalisation.
+
+
+## 14. Structural, epistemic and operational agency terms
+
+These terms preserve distinct layers of the agency ontology. They are not synonyms and must not be collapsed into one option set.
+
+| Term | Working meaning | Boundary |
+|---|---|---|
+| Structural possibility space | Outcomes/trajectory classes admitted by the declared system's actual dynamics, constraints and physically admissible channels. | Does not imply agent awareness, choice, desirability or robustness. |
+| Epistemic access | Relation between an agent's epistemic state and structural possibilities it can identify or represent. | Does not create or erase structural possibilities. |
+| Operational access | Possibilities an agent can select and execute with available information, authority, resources and control channels. | Does not exhaust the system's structural possibility space. |
+| Latent structural capacity | Structurally available degrees of freedom not presently represented or exploited by the agent. | May still affect system dynamics, resilience and future response. |
+| Option discovery | Change in epistemic access to an already existing structural possibility. | Must be distinguished from a physical/institutional intervention that creates a new possibility. |
+| Option creation | Change in the system model or actual constraints/dynamics that adds or removes structural possibilities. | Is not merely a change in the agent's knowledge. |
+
