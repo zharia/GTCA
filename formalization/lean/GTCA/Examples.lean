@@ -37,6 +37,9 @@ def divergentButCompatible : Model Agent World where
     (start = .shared ∧ (finish = .adaGoal ∨ finish = .bertGoal))
   jointStep := fun start finish =>
     start = .origin ∧ finish = .shared
+  jointStep_sound := by
+    intro start finish h
+    exact Or.inl h
   knowsPossible := fun _ _ _ => False
   canExecute := fun _ _ _ => False
   knowledge_sound := by
@@ -83,6 +86,9 @@ def alignedButIncompatible : Model Agent World where
   viable := fun _ _ => False
   structuralStep := fun start finish => start = origin ∧ finish = trap
   jointStep := fun start finish => start = origin ∧ finish = trap
+  jointStep_sound := by
+    intro start finish h
+    exact h
   knowsPossible := fun _ _ _ => False
   canExecute := fun _ _ _ => False
   knowledge_sound := by
@@ -118,6 +124,9 @@ def locallyCompatibleButNotSustained : Model Agent World where
   jointStep := fun start finish =>
     (start = .origin ∧ finish = .shared) ∨
     (start = .shared ∧ finish = .trap)
+  jointStep_sound := by
+    intro start finish h
+    exact h
   knowsPossible := fun _ _ _ => False
   canExecute := fun _ _ _ => False
   knowledge_sound := by
