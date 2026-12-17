@@ -146,7 +146,10 @@ criterion in a finite zone-level robotics scenario:
 The Lean proofs establish that the declared opposing objectives are divergent,
 that the specified route preserves each robot's declared viability, that a
 future joint transition remains structurally available, and that the passage
-route keeps the robots in distinct zone slots.
+route keeps the robots in distinct zone slots. A further theorem checks every
+robot-position used along the route against its own objective-reachability
+relation: each is either able to reach its destination region along its
+individual transition graph or is already in that region.
 
 **Interpretation limit:** this is a finite graph abstraction, not a continuous
 robot model. The transition graph encodes the passage protocol; the viability
