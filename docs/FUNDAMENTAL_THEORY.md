@@ -4,7 +4,7 @@
 
 ## Core ontology
 
-The typed conceptual vocabulary, entity relations, dependency structure and unresolved foundational definitions are specified in the [GTCA Core Ontology](CORE_ONTOLOGY.md). The ontology clarifies the conceptual architecture; it does not turn provisional constructs into established mathematical results.
+The typed conceptual vocabulary, entity relations, dependency structure and unresolved foundational definitions are specified in the [GTCA Core Ontology](CORE_ONTOLOGY.md). The ontology clarifies the conceptual architecture; it does not turn provisional constructs into established mathematical results. The [Canonical Mathematical Glossary](GLOSSARY.md) controls terminology, while the [Mathematical Notation Register](NOTATION.md) records symbols, types, known collisions and unresolved definitions against the 4.4 thesis.
 
 ## Definition
 
