@@ -9,7 +9,7 @@
 [![Lean 4](https://img.shields.io/badge/formalisation-Lean%204-7F52FF.svg?logo=lean)](formalization/lean/)
 [![Research status](https://img.shields.io/badge/status-active%20research-247A68.svg)](ROADMAP.md)
 [![Thesis](https://img.shields.io/badge/thesis-GTCA%204.4-315A9B.svg)](GTCA_4.4_Revised_Thesis.md)
-[![Scope](https://img.shields.io/badge/scope-bounded%20research-6B7280.svg)](formalization/FORMALIZATION_AUDIT.md)
+[![Scope](https://img.shields.io/badge/scope-bounded%20research-6B7280.svg)](formalization/FORMALIZATION_AUDIT.md) [![Website](https://img.shields.io/badge/website-GitHub%20Pages-3d8cff.svg)](https://zharia.github.io/GTCA/) [![Deploy](https://github.com/zharia/GTCA/actions/workflows/pages.yml/badge.svg)](https://github.com/zharia/GTCA/actions/workflows/pages.yml)
 
 </div>
 
