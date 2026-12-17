@@ -52,7 +52,7 @@ def divergentButCompatible : Model Agent World where
 /-- A concrete counterexample to "objective divergence implies incompatibility". -/
 theorem divergent_objectives_can_be_compatible :
     objectivesDiverge divergentButCompatible ada bert ∧
-    compatible divergentButCompatible ada bert origin := by
+    endpointCoViable divergentButCompatible ada bert origin := by
   constructor
   · refine ⟨adaGoal, Or.inl ⟨?_, ?_⟩⟩
     · simp [divergentButCompatible]
@@ -116,7 +116,7 @@ theorem aligned_objectives_can_be_incompatible :
     alignedButIncompatible.viable ada adaGoal ∧
     structurallyPossible alignedButIncompatible origin bertGoal ∧
     alignedButIncompatible.viable bert bertGoal ∧
-    ¬ compatible alignedButIncompatible ada bert origin := by
+    ¬ endpointCoViable alignedButIncompatible ada bert origin := by
   constructor
   · intro state
     rfl
