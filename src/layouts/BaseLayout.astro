@@ -2,11 +2,25 @@
 import '../styles/global.css';
 const { title = 'Geometric Theory of Compatible Agency', description = 'Compatibility is not alignment. It is navigable difference.', active = '' } = Astro.props;
 const root = import.meta.env.BASE_URL;
-const nav = [
-  { label: 'The theory', href: root + 'theory/', key: 'theory' },
-  { label: 'Applications', href: root + 'applications/', key: 'applications' },
-  { label: 'Mathematics', href: root + 'mathematics/', key: 'mathematics' },
-  { label: 'Research', href: root + 'research/', key: 'research' }
+const groups = [
+  { label: 'The framework', intro: 'Understand the central proposition and the concepts beneath it.', links: [
+    ['Overview', 'theory/', 'The central claim, scope and conceptual structure.'],
+    ['Core concepts', 'concepts/', 'Agents, objectives, possibility, viability and compatibility.'],
+    ['Mathematics', 'mathematics/', 'State spaces, dynamics, reachability and agency.'],
+    ['Methodology', 'methodology/', 'How to construct and interrogate a GTCA model.']
+  ]},
+  { label: 'Applications', intro: 'Explore navigability across human and engineered systems.', links: [
+    ['Human relationships', 'applications/human-relationships/', 'Partnership, boundaries, family and teams.'],
+    ['AI & robotics', 'applications/ai-and-robotics/', 'Human–AI interaction and autonomous coordination.'],
+    ['Institutions & markets', 'applications/institutions/', 'Governance, competition and shared infrastructure.'],
+    ['Application guide', 'applications/', 'A domain-by-domain map of potential uses.']
+  ]},
+  { label: 'Research', intro: 'Separate formal results from assumptions and open questions.', links: [
+    ['Research programme', 'research/', 'Current status, evidence and unresolved questions.'],
+    ['Formalisation', 'formalisation/', 'The Lean model, proofs and their exact boundaries.'],
+    ['Worked examples', 'case-studies/', 'A single-lane passage and analytical scenarios.'],
+    ['Limitations', 'limitations/', 'What GTCA does not establish or promise.']
+  ]}
 ];
 ---
 <!doctype html>
@@ -25,27 +39,46 @@ const nav = [
 <div class="scroll-progress" aria-hidden="true"></div>
 <header class="site-header">
 <a class="brand" href={root} aria-label="GTCA home"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-word">GTCA<span class="brand-period">.</span></span></a>
-<button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
-<nav class="main-nav" aria-label="Main navigation">{nav.map(item => <a class:list={[{ active: active === item.key }]} href={item.href}>{item.label}</a>)}<a class="nav-cta" href={root + 'research/'}>Explore the work <span>↗</span></a></nav>
+<button class="menu-toggle" aria-label="Open main menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span class="sr-only">Menu</span></button>
+<nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
+<a class="nav-home" href={root}>Home</a>
+{groups.map((group, i) => <div class:list={['nav-group', { 'is-active': active === (i === 0 ? 'theory' : i === 1 ? 'applications' : 'research') }]} data-nav-group>
+<button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">{group.label}<span class="chevron" aria-hidden="true">⌄</span></button>
+<div class="mega-menu"><div class="mega-intro"><span class="mega-index">0{i + 1} / GTCA</span><h2>{group.label}</h2><p>{group.intro}</p></div><div class="mega-links">{group.links.map(([label, path, copy]) => <a class="mega-link" href={root + path}><span class="mega-link-title">{label}<span aria-hidden="true">↗</span></span><span class="mega-link-copy">{copy}</span></a>)}</div></div>
+</div>)}
+<a class="nav-cta" href="https://github.com/zharia/GTCA">Repository <span>↗</span></a>
+</nav>
 </header>
 <main><slot /></main>
 <footer class="site-footer">
 <div class="footer-top">
 <a class="brand footer-brand" href={root}><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-word">GTCA<span class="brand-period">.</span></span></a>
 <p>Different destinations.<br /><em>Room to move.</em></p>
-<div class="footer-links"><a href={root + 'theory/'}>The theory</a><a href={root + 'applications/'}>Applications</a><a href={root + 'mathematics/'}>Mathematics</a><a href={root + 'research/'}>Research</a><a href="https://github.com/zharia/GTCA">GitHub ↗</a></div>
+<div class="footer-links"><a href={root + 'theory/'}>Theory</a><a href={root + 'concepts/'}>Core concepts</a><a href={root + 'applications/'}>Applications</a><a href={root + 'mathematics/'}>Mathematics</a><a href={root + 'methodology/'}>Methodology</a><a href={root + 'research/'}>Research</a><a href={root + 'formalisation/'}>Formalisation</a><a href={root + 'limitations/'}>Limitations</a><a href="https://github.com/zharia/GTCA">GitHub ↗</a></div>
 </div>
 <div class="footer-bottom"><span>GEOMETRIC THEORY OF COMPATIBLE AGENCY</span><span>Compatibility is not alignment. It is navigable difference.</span><span>© {new Date().getFullYear()} · Open research</span></div>
 </footer>
 <script>
 const toggle = document.querySelector('.menu-toggle');
 const navEl = document.querySelector('.main-nav');
-toggle?.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') !== 'true'; toggle.setAttribute('aria-expanded', String(open)); navEl?.classList.toggle('is-open', open); });
+const navGroups = [...document.querySelectorAll('[data-nav-group]')];
+const closeMenus = () => { navGroups.forEach(group => { group.classList.remove('menu-open'); group.querySelector('.nav-trigger')?.setAttribute('aria-expanded', 'false'); }); };
+toggle?.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') !== 'true'; toggle.setAttribute('aria-expanded', String(open)); navEl?.classList.toggle('is-open', open); if (!open) closeMenus(); });
+navGroups.forEach(group => {
+ const trigger = group.querySelector('.nav-trigger');
+ trigger?.addEventListener('click', () => {
+  const opening = !group.classList.contains('menu-open');
+  closeMenus();
+  if (opening) { group.classList.add('menu-open'); trigger.setAttribute('aria-expanded', 'true'); }
+ });
+});
+document.addEventListener('click', event => { if (!event.target.closest('.nav-group')) closeMenus(); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape') { closeMenus(); toggle?.setAttribute('aria-expanded', 'false'); navEl?.classList.remove('is-open'); toggle?.focus(); } });
+navEl?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { closeMenus(); toggle?.setAttribute('aria-expanded', 'false'); navEl.classList.remove('is-open'); }));
 const progress = document.querySelector('.scroll-progress');
 const updateProgress = () => { const max = document.documentElement.scrollHeight - innerHeight; if (progress) progress.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')'; };
 addEventListener('scroll', updateProgress, { passive: true }); updateProgress();
-const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } }), { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+if ('IntersectionObserver' in window) { const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } }), { threshold: 0.12 }); document.querySelectorAll('.reveal').forEach(el => observer.observe(el)); }
 const parallax = document.querySelector('[data-parallax]');
 if (parallax && !matchMedia('(prefers-reduced-motion: reduce)').matches) addEventListener('scroll', () => { parallax.style.transform = 'translateY(' + Math.min(scrollY * 0.08, 42) + 'px)'; }, { passive: true });
 document.querySelectorAll('[data-accordion] button').forEach(button => button.addEventListener('click', () => { const item = button.closest('[data-accordion]'); const open = item?.classList.toggle('open'); button.setAttribute('aria-expanded', String(Boolean(open))); }));
