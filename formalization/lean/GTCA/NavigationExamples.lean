@@ -191,10 +191,9 @@ theorem isolated_escape_cannot_reach_reunion {finish : Pair}
       (origin, origin) finish) :
     finish ≠ (reunion, reunion) := by
   intro hEq
-  subst finish
-  induction h with
-  | refl => simp
-  | @tail start middle finish hReach hStep ih =>
+  cases h with
+  | refl => simp at hEq
+  | @tail start middle finish hReach hStep =>
       cases middle with
       | mk a b =>
           cases a <;> cases b <;>
@@ -208,8 +207,8 @@ theorem no_joint_route_changes_no_state {start finish : Pair}
       start finish) :
     start = finish := by
   induction h with
-  | refl => rfl
-  | @tail start middle finish hPath hStep hViable ih =>
+  | refl state hAdmissible => rfl
+  | tail hPath hStep hAdmissible ih =>
       simp [noJointTransitions] at hStep
 
 /--
