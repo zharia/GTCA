@@ -93,6 +93,41 @@ the route. That is a separate question about access and execution, not a reason
 to deny structural compatibility. Do not infer a theorem about real agents
 from a theorem about an instantiated model.
 
+## Correspondence audit against GTCA 4.4
+
+The Lean application is **not an equivalence formalisation of the thesis's canonical compatibility proposition**. The current core predicate is a deliberately narrow witness:
+
+- one model state is structurally reachable from the current state;
+- both agents are declared viable at that same destination.
+
+This checks shared endpoint co-viability. It does not yet establish the trajectory-level claim in Sections 2 and 24 that agents can continue pursuing their modelled objectives without interaction destroying the conditions for future movement.
+
+| Thesis commitment | Lean coverage | Audit result |
+|---|---|---|
+| Distinct objectives need not be aligned | Objective predicates and aligned/divergent examples | Covered as a distinction; objective predicates do not constrain the compatibility witness. |
+| Structural possibility is independent of agent knowledge or execution | Separate structural, epistemic and operational relations; soundness theorems | Covered at the declared relational level. |
+| A viable future remains for both agents | Shared reachable state satisfying both viability predicates | Partially covered: endpoint co-viability only. |
+| Agents can continue pursuing their modelled objectives | No objective-pursuit relation in the compatibility witness | Not formalised. |
+| Interaction must not destroy conditions for future movement | No path-wise viability or interaction-induced agency-loss condition in the core predicate | Not formalised. |
+| Navigability may involve joint or separate escape | Pair-state navigation relation and examples | Scenario tested, not canonical semantics. |
+| Compatibility is not cooperation | Thesis Section 14 distinguishes them | The navigation test's required cooperative reunion is a scenario-specific extra condition, not a general compatibility requirement. |
+
+Two modelling boundaries follow.
+
+First, `compatible` is a **shared-destination co-viability test**, not a complete trajectory predicate. A model can satisfy it even if the path to the witness obstructs an objective or passes through states that destroy viable future agency. Conversely, its single shared-state representation may not capture domains in which agents' distinct local states and trajectories are the appropriate state description.
+
+Second, `navigablyCompatible` is an **escape-and-reconnection test**. It is useful for the specific trap scenario in which agents may escape together or separately and retain a route to possible future cooperation. Its cooperation condition is intentionally stronger and more specific than GTCA compatibility in general. It must not be read as redefining compatibility as cooperation.
+
+These limitations do not invalidate the checked Lean theorems. They delimit what those theorems establish. The build proves the formal statements from their assumptions; it does not prove that those assumptions exhaust the thesis's meaning.
+
+### Closure status
+
+- **Implementation closure:** the current Lean project builds and its stated examples are checked by CI.
+- **Scope closure:** the application is intentionally a minimal formal test surface, not a formalisation of every thesis component.
+- **Correspondence closure:** not achieved. The present predicates have not been shown equivalent to the thesis's trajectory-level proposition.
+
+No additional theory is introduced by this audit. A stronger formal predicate would require an explicit domain model for trajectories, objective pursuit, interaction, and the relevant condition for preserving future agency. Until those semantics are supplied, asserting equivalence would be false precision. The current baseline should therefore remain intact and be described by its actual coverage.
+
 ## Design rule
 
 Add a formal construct only when it captures an existing GTCA commitment or
