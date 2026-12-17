@@ -57,8 +57,10 @@ theorem separate_escape_can_preserve_future_cooperation :
       (Reachable.tail (Reachable.refl (origin, origin)) h1) h2
   · simp [viable]
   · simp [viable]
-  · exact Reachable.tail (Reachable.refl (adaEscape, bertEscape))
+  · exact ReachableWhile.tail
+      (ReachableWhile.refl (adaEscape, bertEscape) (by simp [viable]))
       (by simp [jointStep])
+      (by simp [viable])
   · simp [cooperationPossible]
 
 /-- A joint transition can also carry both agents out of the trap together. -/
@@ -78,8 +80,10 @@ theorem joint_escape_can_preserve_future_cooperation :
     exact Reachable.tail (Reachable.refl (origin, origin)) h1
   · simp [viable]
   · simp [viable]
-  · exact Reachable.tail (Reachable.refl (adaEscape, bertEscape))
+  · exact ReachableWhile.tail
+      (ReachableWhile.refl (adaEscape, bertEscape) (by simp [viable]))
       (by simp [jointEscapeAndReunion])
+      (by simp [viable])
   · simp [cooperationPossible]
 
 /-- No joint escape is available directly from the initial configuration. -/
