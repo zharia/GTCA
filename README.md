@@ -12,6 +12,7 @@ This repository is the cumulative research library for the theory: thesis versio
 - [GTCA 4.4 revised thesis](GTCA_4.4_Revised_Thesis.md)
 - [Foundational references](REFERENCES.md)
 - [Research notes and open questions](RESEARCH_NOTES.md)
+- [Research and development roadmap](ROADMAP.md)
 
 ## Research discipline
 
