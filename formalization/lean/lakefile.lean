@@ -8,4 +8,4 @@ lean_lib GTCA where
   srcDir := "."
 
 lean_exe gtca where
-  root := "Main"
+  root := `Main
