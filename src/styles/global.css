@@ -50,3 +50,9 @@
 .nav-trigger:focus-visible,.menu-toggle:focus-visible,.nav-home:focus-visible,.nav-cta:focus-visible{outline:2px solid var(--cyan);outline-offset:5px}
 .application-next{display:flex;flex-wrap:wrap;gap:28px;margin-top:38px}
 @media(max-width:640px){.nav-group:hover .mega-menu{display:none}.nav-group.menu-open:hover .mega-menu{display:grid}.application-next{display:grid;gap:10px}}
+
+@media(min-width:901px){
+ .nav-group:nth-of-type(1) .mega-menu{left:-175px;right:auto}
+ .nav-group:nth-of-type(2) .mega-menu{left:-315px;right:auto}
+ .nav-group:nth-of-type(3) .mega-menu{right:-150px}
+}
