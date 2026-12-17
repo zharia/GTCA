@@ -43,12 +43,14 @@ about destructive intermediate transitions.
 GTCA/Navigation.lean formalises the bounded interpretation:
 
 1. The agents can reach individually viable states by joint escape, separate
-   escape, or a mixture of both.
+   escape, or a mixture of both. Every transition on these routes is required
+   to belong to the declared pair-state structural transition relation.
 2. During escape, a transition may not destroy viability an agent already
    possesses. An agent may begin in the trap outside its viable region; once
    viable, that viability must be preserved.
 3. From the escaped pair, a finite joint route remains to a state where
-   cooperation is structurally possible.
+   cooperation is structurally possible. Each joint transition on this route
+   must also be structurally admissible.
 4. Both agents remain viable at the start and every state along that future
    joint route.
 
