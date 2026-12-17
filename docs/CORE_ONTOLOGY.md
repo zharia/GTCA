@@ -349,3 +349,9 @@ Option discovery changes epistemic access. Option creation changes the system's 
 The phrase **structural freedom** refers to degrees of freedom in the system, not automatically to realised individual agency. Any agency claim must state which agent, which relation to the structural possibility space, and which layer is being assessed.
 
 The candidate policy quotient in docs/AGENCY_FUNCTIONAL.md is consequently an operational-access construction, not a complete ontology of future possibility.
+
+### 12.5 Structural compatibility
+
+Compatibility is assessed against the system's structural possibility space. A route may establish structural compatibility when it satisfies the declared interaction and viable-future conditions, even if no agent currently knows of it or can execute it. Epistemic and operational access qualify the agents' ability to discover or realise the route; they do not gate the structural compatibility judgement.
+
+This does not make every mathematically imaginable path relevant. The route must belong to the declared system model and satisfy its actual dynamics, constraints, resources and admissible channels. Nor does structural compatibility assert that agents will discover, select or realise the route. Those are access and execution questions, not additional categories of compatibility.
