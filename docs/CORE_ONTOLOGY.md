@@ -314,3 +314,38 @@ Do not promote a provisional construct to a primitive merely because it appears 
 - The **Roadmap** schedules the work needed to formalise and test unresolved constructs.
 
 When these documents differ, record and resolve the discrepancy explicitly; do not silently rewrite the thesis or treat this ontology as proof of its propositions.
+
+
+## 12. Structural freedom and agent-relative access
+
+GTCA distinguishes the system's structural possibility from an agent's knowledge of, and ability to act upon, that possibility.
+
+### 12.1 Structural possibility
+
+Structural possibility is determined by the declared system dynamics, actual constraints, resources and physically or institutionally admissible intervention channels. It includes feasible degrees of freedom whether or not any particular agent currently recognises them.
+
+An unrecognised structural possibility is not erased by ignorance. It may affect latent capacity, redundancy, resilience, response to disturbances, reachable envelopes and future transitions. This does not mean every structural possibility is desirable, robust, persistent or an option the agent can presently choose.
+
+### 12.2 Epistemic access
+
+Epistemic access describes the relation between an agent's epistemic state and structural possibilities it can identify, model or anticipate. It may be uncertain, partial, probabilistic or dependent on observations and inference.
+
+Learning may enlarge or refine epistemic access without changing the system's structural possibility space.
+
+### 12.3 Operational access
+
+Operational access describes the possibilities an agent can select and execute given its information, authority, resources, control channels and execution constraints. Knowledge alone does not imply operational authority; reliable execution need not imply explicit conceptual awareness of every underlying trajectory.
+
+### 12.4 Non-collapse principle
+
+These are distinct typed dimensions, not sequential definitions of one set and not quantities to be summed by default.
+
+- Structural possibility: what the declared system can realise.
+- Epistemic access: what the agent can identify or represent.
+- Operational access: what the agent can select and execute.
+
+Option discovery changes epistemic access. Option creation changes the system's feasible structure. An intervention may do both, but the two effects must be identified separately.
+
+The phrase **structural freedom** refers to degrees of freedom in the system, not automatically to realised individual agency. Any agency claim must state which agent, which relation to the structural possibility space, and which layer is being assessed.
+
+The candidate policy quotient in docs/AGENCY_FUNCTIONAL.md is consequently an operational-access construction, not a complete ontology of future possibility.
