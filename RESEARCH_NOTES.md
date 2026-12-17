@@ -176,3 +176,12 @@ No universal agency scalar, exhaustive taxonomy, additional foundational layer o
 - Set the scope to the existing GTCA 4.4 problem statement; new theoretical domains are not presumed.
 - The fundamental theory is now being treated as a concise kernel, with detailed ontology and research scaffolding subordinate to it.
 - No new mathematical construct, theorem or empirical claim is introduced.
+
+
+### 2026-12-18 — Lean 4 core formalisation
+
+- Added a dependency-free Lean 4/Lake application under `formalization/lean`, pinned to Lean 4.19.0.
+- Formalised structural reachability, epistemic access, operational access, objective alignment/divergence, viability and a deliberately minimal compatibility predicate.
+- Proved counterexamples showing divergent objectives can remain compatible and aligned objectives can be incompatible; also proved that a structural possibility can remain unknown to an agent.
+- Added a dedicated GitHub Actions build and linked the application from the README, Fundamental Theory and roadmap.
+- The formal model is a test surface for the core semantics, not a universal compatibility theorem, empirical certificate, geometric formalisation or completed agency functional.
