@@ -61,7 +61,7 @@ theorem joint_reachability_implies_structural
     (h : Reachable m.jointStep start finish) :
     structurallyPossible m start finish := by
   induction h with
-  | refl state => exact Reachable.refl state
+  | refl => exact Reachable.refl _
   | tail _ hStep ih =>
       exact Reachable.tail ih (m.jointStep_sound _ _ hStep)
 
