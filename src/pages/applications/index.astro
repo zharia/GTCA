@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-const root = import.meta.env.BASE_URL;
+const root = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 ---
 <BaseLayout title="Applications" description="Explore how GTCA can inform human relationships, AI systems, robotics, governance, markets and collective dynamics." active="applications">
 <section class="page-hero"><div class="container"><div class="eyebrow">From principle to practice</div><h1>One question.<br /><em>Many applications.</em></h1><p>Where different agents share a system, their actions shape one another's possibilities. GTCA offers a way to examine that interaction without assuming everyone must want the same thing.</p></div></section>
