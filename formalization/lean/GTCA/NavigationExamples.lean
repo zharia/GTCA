@@ -183,6 +183,13 @@ def isolatedViability : Agent → Place → Prop
   | .bert, .reunion => True
   | _, _ => False
 
+/-- No declared escape transition enters the remote reunion. -/
+theorem no_isolated_structural_step_to_reunion (state : Pair) :
+    ¬ isolatedStructuralStep state (reunion, reunion) := by
+  cases state with
+  | mk a b =>
+      cases a <;> cases b <;> simp [isolatedStructuralStep]
+
 /-- The escape transitions in this model cannot reach the remote reunion. -/
 theorem isolated_escape_cannot_reach_reunion {finish : Pair}
     (h : Reachable
@@ -195,11 +202,7 @@ theorem isolated_escape_cannot_reach_reunion {finish : Pair}
   | refl => simp at hEq
   | tail hReach hStep =>
       rcases hStep with ⟨hStructural, hNavigation, hPreserved⟩
-      cases hReach with
-      | refl =>
-          cases hStructural
-      | tail hPrefix hPrevious =>
-          cases hStructural
+      exact no_isolated_structural_step_to_reunion _ hStructural
 
 /-- With no joint transitions, every admissible joint path is reflexive. -/
 theorem no_joint_route_changes_no_state {start finish : Pair}
