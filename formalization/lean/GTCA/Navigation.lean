@@ -37,12 +37,14 @@ either agent. An agent may begin outside its viable region while escaping a
 trap; once viable, its viability must be preserved by subsequent transitions.
 -/
 def viabilityPreservingNavigationStep {Agent State : Type}
+    (structuralStep : PairState State → PairState State → Prop)
     (individualStep : Agent → State → State → Prop)
     (jointStep : PairState State → PairState State → Prop)
     (viable : Agent → State → Prop)
     (a b : Agent) :
     PairState State → PairState State → Prop :=
   fun start finish =>
+    structuralStep start finish ∧
     navigationStep individualStep jointStep a b start finish ∧
     (viable a start.1 → viable a finish.1) ∧
     (viable b start.2 → viable b finish.2)
@@ -68,16 +70,18 @@ This criterion is finite-horizon and does not assert persistence, awareness,
 or operational access.
 -/
 def navigablyCompatible {Agent State : Type}
+    (structuralStep : PairState State → PairState State → Prop)
     (individualStep : Agent → State → State → Prop)
     (jointStep : PairState State → PairState State → Prop)
     (viable : Agent → State → Prop)
     (cooperationPossible : PairState State → Prop)
     (a b : Agent) (current : PairState State) : Prop :=
   ∃ escaped reunion,
-    Reachable (viabilityPreservingNavigationStep individualStep jointStep viable a b) current escaped ∧
+    Reachable (viabilityPreservingNavigationStep structuralStep individualStep jointStep viable a b) current escaped ∧
     viable a escaped.1 ∧
     viable b escaped.2 ∧
-    ReachableWhile jointStep
+    ReachableWhile
+      (fun start finish => jointStep start finish ∧ structuralStep start finish)
       (fun state => viable a state.1 ∧ viable b state.2)
       escaped reunion ∧
     cooperationPossible reunion
