@@ -3,6 +3,9 @@
 A dependency-free Lean 4 application for checking the minimal structural
 navigation criterion adopted for the GTCA trap-avoidance interpretation.
 
+The theory-to-formalisation correspondence and its limitations are recorded in
+[the formalisation audit](../FORMALIZATION_AUDIT.md).
+
 ## Build and run
 
 Install the Lean toolchain selected by lean-toolchain, then:
@@ -29,14 +32,15 @@ Knowledge and execution are sound with respect to structural possibility, but
 structural possibility does not imply either. Neither knowledge nor execution
 is required for structural compatibility.
 
-ReachableWhile defines finite reachability for which the initial state and
-every state entered satisfy a declared admissibility predicate. It is a
-finite-path construct, not an infinite persistence invariant.
+Both `Reachable` and `ReachableWhile` are inductively defined finite-path
+relations. `ReachableWhile` additionally requires the initial state and every
+state entered to satisfy a declared admissibility predicate. Neither relation
+asserts infinite-horizon persistence.
 
-endpointCoViable is retained only as a baseline: it asks whether one reachable
-state is viable for both agents. It is explicitly not named or treated as the
-GTCA compatibility criterion, because endpoint co-viability alone says nothing
-about destructive intermediate transitions.
+`endpointCoViable` is retained only as a baseline: it asks whether one
+reachable state is viable for both agents. It is explicitly not named or
+treated as the GTCA compatibility criterion, because endpoint co-viability
+alone says nothing about destructive intermediate transitions.
 
 ## Minimal structural compatibility
 
@@ -52,19 +56,27 @@ GTCA/Navigation.lean formalises the bounded interpretation:
    cooperation is structurally possible. Each joint transition on this route
    must also be structurally admissible.
 4. Both agents remain viable at the start and every state along that future
-   joint route.
+   joint route, including its endpoint.
 
 The cooperation condition means **potential**, not actual cooperation,
 agreement, convergence, or a required cooperative outcome. It captures the
 preservation of a possible future joint interaction. It does not make
-cooperation the definition of compatibility.
+cooperation the definition of compatibility; this is consistent with the
+separate coordination and bargaining layer in thesis §14.
 
 The viability predicate is supplied by the domain model. Its intended
 semantics are that the agent retains admissible options for continuing to
-pursue its declared objective. Lean checks the consequences of that predicate;
-it does not determine the empirical or normative content of viability. A
-formal result is therefore conditional on the adequacy of the supplied state,
-transition, objective and viability model.
+pursue its declared objective. **The Lean model does not derive viability from
+the objective predicate.** The relationship between an agent's objective and
+its viability predicate is a modelling assumption, and the result is
+conditional on that predicate being adequate for the domain.
+
+The single-state model in GTCA/Model.lean and the pair-state navigation model
+in GTCA/Navigation.lean are separate formal layers. The navigation criterion
+uses pair-state structural, individual and joint transition relations supplied
+by the domain modeller. The modeller must ensure these relations are mutually
+consistent; the single-state soundness theorems do not automatically certify a
+pair-state navigation instance.
 
 The criterion is structural. It does not require either agent to know of the
 route or be able to execute it. It asserts finite navigability, not indefinite
@@ -92,10 +104,10 @@ real agents.
 
 ## Correspondence and limits
 
-The formal application now captures the minimum structural interpretation
-adopted for this project: escape together where possible, otherwise separately,
-while preserving each agent's viable future and the structural possibility of
-future cooperation.
+The formal application captures the minimum structural interpretation adopted
+for this project: escape together where possible, otherwise separately, while
+preserving each agent's viable future and the structural possibility of future
+cooperation.
 
 This is a bounded operational core, not an equivalence proof for every
 component of GTCA 4.4. The application does not formalise the thesis's
