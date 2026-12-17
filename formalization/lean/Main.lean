@@ -5,4 +5,5 @@ def main : IO Unit := do
   IO.println "Core definitions and example theorems typecheck."
   IO.println "1. Divergent objectives can remain compatible."
   IO.println "2. Aligned objectives can be incompatible."
-  IO.println "3. Structural possibilities can remain unknown to an agent."
+  IO.println "3. Structural possibilities can remain inaccessible to an agent."
+  IO.println "4. Local compatibility does not guarantee persistent viability."
