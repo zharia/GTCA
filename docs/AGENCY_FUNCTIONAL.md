@@ -516,3 +516,135 @@ The operational skeleton above leaves the following decisions open:
 8. **Composition:** Under what conditions can individual option structures be coupled without assuming product structure?
 
 These are substantive mathematical and modelling choices. They must not be settled by the Malayalam symbol assignments or by notation convenience.
+
+
+## 17. Structural freedom, epistemic access and operational access
+
+**FOUNDATIONAL DISTINCTION — adopted as the working ontology for further formalisation.**
+
+GTCA must not identify the system's actual degrees of freedom with the subset an agent knows about or can currently exploit. An unrecognised feasible degree of freedom remains part of the system's structure. It can affect system behaviour, resilience, latent capacity, responses to disturbances and future transitions even when no agent represents it.
+
+Accordingly, retain three distinct objects. They are related, but must not be collapsed into a single filtered option set or scalar.
+
+### 17.1 Structural possibility
+
+Let \(\mathfrak M\) specify the physical or institutional system, its actual dynamics, constraints, resources, and physically admissible control/intervention channels. Let \(\mathcal U_{\mathrm{phys}}\) denote the controls that the system can in fact receive, whether or not a particular agent knows how to select them.
+
+Define the structural trajectory family schematically by:
+
+\[
+\Gamma^{\mathrm{str}}(z_0,T\mid\mathfrak M)
+=
+\bigcup_{u\in\mathcal U_{\mathrm{phys}}}
+\bigcup_{w\in\mathcal W}
+\operatorname{Sol}(z_0,u,w).
+\]
+
+The disturbance set \(\mathcal W\) is included to expose the system's response envelope; disturbance realisations are not thereby reclassified as agent choices. The model must tag controllable inputs, endogenous variables and exogenous disturbances separately.
+
+A structural outcome map \(H_{\mathrm{str}}\) and a declared equivalence relation \(\sim_{\mathrm{str}}\) induce a structural possibility space:
+
+\[
+\Omega^{\mathrm{str}}
+=
+\Gamma^{\mathrm{str}}/\sim_{\mathrm{str}}.
+\]
+
+This is an ontology of what the declared system can physically or institutionally realise under its actual constraints. It is not a claim that every element is known, selectable by a given agent, robust, desirable or guaranteed to persist. The outcome resolution and equivalence relation remain explicit modelling choices.
+
+### 17.2 Epistemic access
+
+For agent \(i\), let \(\mathcal K_i\) represent its epistemic state: observations, internal model, beliefs, memory, inferential capacity and uncertainty. Define an epistemic access relation:
+
+\[
+\mathsf E_i\subseteq
+\mathcal K_i\times\Omega^{\mathrm{str}}.
+\]
+
+The relation records which structural possibilities the agent can identify or represent, and at what confidence or resolution. It need not be a crisp subset: partial observability, uncertain beliefs and imperfect models may require a probability, possibility or confidence structure.
+
+An option outside current epistemic access is **not removed from** \(\Omega^{\mathrm{str}}\). It remains structurally real under the model. Discovery, learning or communication may change \(\mathcal K_i\) and \(\mathsf E_i\) without changing the underlying system's feasible set.
+
+Epistemic access can affect the agent's ability to anticipate consequences and select actions. It does not determine whether the underlying degree of freedom exists.
+
+### 17.3 Operational access
+
+Let \(\Pi_i^{\mathrm{op}}\) be the policies the agent can actually implement, given its control authority, information available at decision time, computational and physical resources, and execution constraints. These policies must be adapted to the agent's information structure; they cannot rely on unavailable future information.
+
+The operationally realisable outcomes are:
+
+\[
+\Omega_i^{\mathrm{op}}
+=
+\left\{
+[H_{\mathrm{str}}(x)]_{\sim_{\mathrm{str}}}:
+\begin{array}{l}
+\pi\in\Pi_i^{\mathrm{op}},\;
+w\in\mathcal W,\\
+x\in\operatorname{Sol}(z_0,\pi,w),\\
+x\text{ satisfies the declared execution constraints}
+\end{array}
+\right\}.
+\]
+
+Under a common system model and outcome map, \(\Omega_i^{\mathrm{op}}\) is a subset of \(\Omega^{\mathrm{str}}\). The inclusion is a relationship between typed sets, not an assertion that every structural option can be selected by the agent. If the two sets use different outcome resolutions, a declared mapping is required before comparison.
+
+Operational access is not identical to epistemic awareness. An agent may know a possibility but lack the means to execute it; conversely, an agent may have a reliable habitual or automated control capability without an explicit conceptual representation of every underlying trajectory.
+
+### 17.4 Non-collapse rule
+
+The working agency representation must retain at least the tuple:
+
+\[
+\mathfrak A_i=
+\left(
+\Omega^{\mathrm{str}},
+\mathsf E_i,
+\Pi_i^{\mathrm{op}},
+\Omega_i^{\mathrm{op}}
+\right),
+\]
+
+together with the relevant uncertainty, robustness, quality, resource and temporal descriptors. This tuple is an information architecture, not yet a scalar or fully ordered functional.
+
+Three statements must remain logically distinct:
+
+- **Structural:** a possibility exists in the declared system.
+- **Epistemic:** the agent can identify or represent that possibility.
+- **Operational:** the agent can select and realise it under declared execution conditions.
+
+No implication between epistemic and operational access is assumed without additional premises. Structural possibility is prior to both.
+
+An unrecognised structural option can still alter the system's reachable envelope, redundancy, resilience, controllability under future discoveries, response to disturbances and transition pathways. Its contribution must therefore not be erased merely because present knowledge or control access is absent. Whether it counts as *realised individual agency* is a separate question from whether it contributes to structural freedom and latent system capacity.
+
+### 17.5 Relationship to the policy-quotient proposal
+
+The policy quotient in Sections 14–16 is now understood as a candidate construction for **operational access**, not as the complete ontology of future possibility. Its information-adapted policy set necessarily excludes actions that the agent cannot currently select. That is appropriate for operational agency but insufficient for describing structural freedom.
+
+The earlier construction must therefore be evaluated alongside, not in place of, \(\Omega^{\mathrm{str}}\). The outcome partition may differ by layer, but any comparison must specify a common refinement or an explicit mapping. The structural quotient must not be defined using the agent's current knowledge, or it would reproduce the very collapse this distinction is intended to prevent.
+
+### 17.6 Consequences for measurement
+
+Do not add the three layers into a single score by default. They have different types and answer different questions.
+
+A system may have:
+- large structural possibility but low epistemic access;
+- high epistemic awareness but little operational authority;
+- substantial operational capability over a narrow structural region;
+- latent structural options that become operational after learning, investment, coordination or a change in control authority.
+
+A later application may define a vector/profile, partial order, conditional projection or task-specific scalarisation. It must disclose which layer it measures and what information is lost. Structural capacity, epistemic access and operational agency must not be treated as interchangeable units.
+
+## 18. Revised research obligations
+
+The policy-quotient proposal must now be tested against the structural/epistemic/operational distinction. At minimum:
+
+1. **Unknown but dynamically consequential freedom:** construct two systems with equal currently known options but different structural option spaces; test whether their future responses and resilience differ.
+2. **Discoverability:** model an epistemic update that reveals an existing structural option without changing the physical system, then distinguish this from an intervention that creates a new option.
+3. **Knowledge without authority:** an agent correctly identifies an option but lacks the actuator, resource or institutional authority to execute it.
+4. **Unreflective capability:** a controller reliably executes a policy without the agent explicitly representing the full structural trajectory family.
+5. **Latent versus robust freedom:** distinguish an option that exists for one disturbance realisation from one that persists over a declared disturbance class.
+6. **Option creation versus option discovery:** separate changes to the system's feasible set from changes to the agent's epistemic relation.
+7. **Collective structure:** distinguish freedoms available to a coupled group from the options individually selectable by its members.
+
+These are not merely measurement refinements. They determine what the theory means by a possibility, a choice, a capability and an agent.
