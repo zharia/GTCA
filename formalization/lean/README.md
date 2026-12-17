@@ -59,11 +59,11 @@ definition.
 
 `GTCA/NavigationExamples.lean` proves:
 
-5. separate escape can preserve individual viability and future cooperation;
-6. joint escape can preserve individual viability and future cooperation;
-7. separate survival without any cooperative reconnection is insufficient under
+1. separate escape can preserve individual viability and future cooperation;
+2. joint escape can preserve individual viability and future cooperation;
+3. separate survival without any cooperative reconnection is insufficient under
    the navigation criterion;
-8. structural navigability does not imply epistemic or operational access:
+4. structural navigability does not imply epistemic or operational access:
    the reunion route exists in the model although Bert neither knows of nor can
    execute that reconnection transition.
 
