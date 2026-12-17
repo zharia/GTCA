@@ -264,3 +264,9 @@ This register describes GTCA 4.4. If a later thesis version changes a symbol or 
 4. identify all affected derivations, claims and code;
 5. do not silently back-port later meanings into 4.4.
 
+
+
+## 12. GTCA-specific Malayalam symbol namespace
+
+GTCA-specific opaque identifiers are governed by [the Malayalam Symbol Registry](MALAYALAM_SYMBOLS.md). These glyphs identify GTCA construct families only; they are not operators and do not replace conventional mathematical notation. Their assignments remain provisional until the registry's formal-definition and acceptance requirements are met.
+
