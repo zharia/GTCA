@@ -9,7 +9,7 @@
 [![Lean 4](https://img.shields.io/badge/formalisation-Lean%204-7F52FF.svg?logo=lean)](formalization/lean/)
 [![Research status](https://img.shields.io/badge/status-active%20research-247A68.svg)](ROADMAP.md)
 [![Thesis](https://img.shields.io/badge/thesis-GTCA%204.4-315A9B.svg)](GTCA_4.4_Revised_Thesis.md)
-[![License](https://img.shields.io/badge/theory-open%20research-lightgrey.svg)](REFERENCES.md)
+[![Scope](https://img.shields.io/badge/scope-bounded%20research-6B7280.svg)](formalization/FORMALIZATION_AUDIT.md)
 
 </div>
 
