@@ -28,6 +28,13 @@ def individualStep : Agent → Place → Place → Prop
   | .bert, .origin, .bertEscape => True
   | _, _, _ => False
 
+/-- Declared structural transitions for the separate-escape scenario. -/
+def separateStructuralStep : Pair → Pair → Prop
+  | (origin, origin), (adaEscape, origin) => True
+  | (adaEscape, origin), (adaEscape, bertEscape) => True
+  | (adaEscape, bertEscape), (reunion, reunion) => True
+  | _, _ => False
+
 def jointStep : Pair → Pair → Prop
   | (.adaEscape, .bertEscape), (.reunion, .reunion) => True
   | _, _ => False
@@ -45,12 +52,12 @@ def cooperationPossible : Pair → Prop
 
 /-- Separate escape preserves viability and a later route to cooperation. -/
 theorem separate_escape_can_preserve_future_cooperation :
-    navigablyCompatible individualStep jointStep viable
+    navigablyCompatible separateStructuralStep individualStep jointStep viable
       cooperationPossible ada bert (origin, origin) := by
   refine ⟨(adaEscape, bertEscape), (reunion, reunion), ?_, ?_, ?_, ?_, ?_⟩
-  · have h1 : viabilityPreservingNavigationStep individualStep jointStep viable ada bert
+  · have h1 : viabilityPreservingNavigationStep separateStructuralStep individualStep jointStep viable ada bert
         (origin, origin) (adaEscape, origin) := by
-      simp [viabilityPreservingNavigationStep, navigationStep, separateStep, individualStep, viable]
+      simp [viabilityPreservingNavigationStep, separateStructuralStep, navigationStep, separateStep, individualStep, viable]
     have h2 : viabilityPreservingNavigationStep individualStep jointStep viable ada bert
         (adaEscape, origin) (adaEscape, bertEscape) := by
       simp [viabilityPreservingNavigationStep, navigationStep, separateStep, individualStep, viable]
@@ -60,7 +67,7 @@ theorem separate_escape_can_preserve_future_cooperation :
   · simp [viable]
   · exact ReachableWhile.tail
       (ReachableWhile.refl (adaEscape, bertEscape) (by simp [viable]))
-      (by simp [jointStep])
+      (by simp [jointStep, separateStructuralStep])
       (by simp [viable])
   · simp [cooperationPossible]
 
@@ -70,20 +77,26 @@ def jointEscapeAndReunion : Pair → Pair → Prop
   | (adaEscape, bertEscape), (reunion, reunion) => True
   | _, _ => False
 
+/-- Declared structural transitions for the joint-escape scenario. -/
+def jointEscapeStructuralStep : Pair → Pair → Prop
+  | (origin, origin), (adaEscape, bertEscape) => True
+  | (adaEscape, bertEscape), (reunion, reunion) => True
+  | _, _ => False
+
 /-- Joint escape preserves individual viability and a later cooperative route. -/
 theorem joint_escape_can_preserve_future_cooperation :
-    navigablyCompatible individualStep jointEscapeAndReunion viable
+    navigablyCompatible jointEscapeStructuralStep individualStep jointEscapeAndReunion viable
       cooperationPossible ada bert (origin, origin) := by
   refine ⟨(adaEscape, bertEscape), (reunion, reunion), ?_, ?_, ?_, ?_, ?_⟩
-  · have h1 : viabilityPreservingNavigationStep individualStep jointEscapeAndReunion viable ada bert
+  · have h1 : viabilityPreservingNavigationStep jointEscapeStructuralStep individualStep jointEscapeAndReunion viable ada bert
         (origin, origin) (adaEscape, bertEscape) := by
-      simp [viabilityPreservingNavigationStep, navigationStep, jointEscapeAndReunion, viable]
+      simp [viabilityPreservingNavigationStep, jointEscapeStructuralStep, navigationStep, jointEscapeAndReunion, viable]
     exact Reachable.tail (Reachable.refl (origin, origin)) h1
   · simp [viable]
   · simp [viable]
   · exact ReachableWhile.tail
       (ReachableWhile.refl (adaEscape, bertEscape) (by simp [viable]))
-      (by simp [jointEscapeAndReunion])
+      (by simp [jointEscapeAndReunion, jointEscapeStructuralStep])
       (by simp [viable])
   · simp [cooperationPossible]
 
@@ -96,7 +109,7 @@ def destructiveJointStep : Pair → Pair → Prop
   | _, _ => False
 
 theorem acquired_viability_cannot_be_destroyed :
-    ¬ viabilityPreservingNavigationStep individualStep destructiveJointStep
+    ¬ viabilityPreservingNavigationStep destructiveJointStep individualStep destructiveJointStep
         viable ada bert (adaEscape, bertEscape) (trap, reunion) := by
   simp [viabilityPreservingNavigationStep, navigationStep,
     destructiveJointStep, separateStep, individualStep, viable]
@@ -117,6 +130,13 @@ def isolatedIndividualStep : Agent → Place → Place → Prop
 
 def noJointTransitions : Pair → Pair → Prop := fun _ _ => False
 
+/-- Structural transitions for the isolated-survival counterexample. -/
+def isolatedStructuralStep : Pair → Pair → Prop
+  | (origin, origin), (isolatedAda, origin) => True
+  | (isolatedAda, origin), (isolatedAda, isolatedBert) => True
+  | _, _ => False
+
+
 def noCooperation : Pair → Prop := fun _ => False
 
 def isolatedViability : Agent → Place → Prop
@@ -125,7 +145,7 @@ def isolatedViability : Agent → Place → Prop
   | _, _ => False
 
 theorem separate_survival_without_reconnection_is_not_compatibility :
-    ¬ navigablyCompatible isolatedIndividualStep noJointTransitions
+    ¬ navigablyCompatible isolatedStructuralStep isolatedIndividualStep noJointTransitions
         isolatedViability noCooperation ada bert (origin, origin) := by
   simp [navigablyCompatible, noCooperation]
 
@@ -140,7 +160,7 @@ def knowsReconnection : Agent → Pair → Pair → Prop := fun _ _ _ => False
 def canExecuteReconnection : Agent → Pair → Pair → Prop := fun _ _ _ => False
 
 theorem structural_navigability_does_not_imply_access :
-    navigablyCompatible individualStep jointStep viable
+    navigablyCompatible separateStructuralStep individualStep jointStep viable
         cooperationPossible ada bert (origin, origin) ∧
       ¬ knowsReconnection bert (adaEscape, bertEscape) (reunion, reunion) ∧
       ¬ canExecuteReconnection bert (adaEscape, bertEscape) (reunion, reunion) := by
