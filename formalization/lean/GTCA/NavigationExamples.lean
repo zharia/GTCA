@@ -71,6 +71,42 @@ theorem separate_escape_can_preserve_future_cooperation :
       (by simp [viable])
   · simp [cooperationPossible]
 
+
+/-- A model whose agents have distinct objective predicates on this same state space. -/
+def divergentObjectiveModel : Model Agent Place where
+  objective := fun agent state =>
+    match agent, state with
+    | .ada, .adaEscape => True
+    | .bert, .bertEscape => True
+    | _, _ => False
+  viable := viable
+  structuralStep := fun start finish =>
+    (start = origin ∧ finish = adaEscape) ∨
+    (start = origin ∧ finish = bertEscape)
+  jointStep := fun _ _ => False
+  jointStep_sound := by
+    intro start finish h
+    exact False.elim h
+  knowsPossible := fun _ _ _ => False
+  canExecute := fun _ _ _ => False
+  knowledge_sound := by
+    intro agent start finish h
+    exact False.elim h
+  execution_sound := by
+    intro agent start finish h
+    exact False.elim h
+
+/-- Distinct declared objectives do not prevent structural compatibility. -/
+theorem divergent_objectives_can_be_navigably_compatible :
+    objectivesDiverge divergentObjectiveModel ada bert ∧
+    navigablyCompatible separateStructuralStep individualStep jointStep viable
+      cooperationPossible ada bert (origin, origin) := by
+  constructor
+  · refine ⟨adaEscape, Or.inl ⟨?_, ?_⟩⟩
+    · simp [divergentObjectiveModel]
+    · simp [divergentObjectiveModel]
+  · exact separate_escape_can_preserve_future_cooperation
+
 /-- A joint transition can also carry both agents out of the trap together. -/
 def jointEscapeAndReunion : Pair → Pair → Prop
   | (origin, origin), (adaEscape, bertEscape) => True
