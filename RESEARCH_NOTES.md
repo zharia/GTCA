@@ -204,3 +204,12 @@ No universal agency scalar, exhaustive taxonomy, additional foundational layer o
 - The criterion is explicitly experimental and does not replace `compatible` or revise the canonical GTCA 4.4 thesis.
 - Important modelling boundary: the example represents future cooperation as a jointly reachable reunion state. This is a sufficient toy representation, not a claim that every real form of renewed cooperation requires literal state reunion.
 - CI is pending for the new Lean examples at the time of this entry.
+
+
+### 2026-12-18 — Structural reconnection without agent access
+
+- Added a Lean countermodel in which separate escape preserves individual viability and a structurally reachable cooperative reunion.
+- In the same model, Bert neither knows of nor can execute the reconnection transition.
+- Proved that structural navigability does not imply epistemic or operational access.
+- This preserves the distinction between latent structural possibility and an agent's known or executable options. It does not claim that an inaccessible route is practically usable.
+- The navigation criterion remains experimental; the result does not revise the canonical GTCA 4.4 definition.
