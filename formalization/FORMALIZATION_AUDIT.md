@@ -58,11 +58,11 @@ No additional objective-reachability axiom is introduced by this audit. Doing so
 
 The navigation predicate does require each escape transition and each future joint transition to be admitted by its declared pair-state structural relation. However, the two layers are not bundled into one structure, and the generic single-state `Model` does not automatically constrain the pair-state relations. The domain modeller is responsible for supplying mutually consistent relations.
 
-This separation is mathematically permissible, but the README must not imply that the single-state model's soundness theorems automatically certify a navigation instance.
+This separation is mathematically permissible. The README now states explicitly that the single-state model's soundness theorems do not automatically certify a navigation instance.
 
 ### C. The reachability relation is finite
 
-`Reachable` and `ReachableWhile` are inductively generated finite-path relations. A comment in `Model.lean` currently describes `Reachable` as “Finite or infinite reachability”; that wording is inaccurate. The definition proves finite reachability only.
+`Reachable` and `ReachableWhile` are inductively generated finite-path relations. An earlier comment in `Model.lean` described `Reachable` as “Finite or infinite reachability”; this audit corrected it to “Finite reachability”. The inductive definition proves finite reachability only.
 
 The navigation criterion is therefore a finite escape-and-reconnection condition. It makes no claim of indefinite persistence, infinite-horizon viability, or recurrent availability of routes.
 
@@ -80,7 +80,7 @@ The criterion is for two agents. It does not establish that all pairs in a group
 
 The current examples establish:
 
-1. divergent objectives can coexist with viable states (endpoint baseline);
+1. divergent objective predicates can coexist with full structural compatibility;
 2. aligned objectives do not guarantee shared viability (endpoint baseline);
 3. separate escape can preserve viability and a future joint route;
 4. joint escape can preserve viability and a future joint route;
@@ -109,4 +109,4 @@ The following are specification dependencies, not hidden theorems:
 - adequacy of the two-agent abstraction for the phenomenon;
 - finite-horizon scope.
 
-The next work should be limited to correcting the reachability comment, making the modelling boundary explicit in the README, and adding the two missing boundary examples. No new theory or general agent ontology is warranted.
+The audit, modelling-boundary documentation, and requested boundary counterexamples are complete. The Lean application is the executable reference for this bounded criterion. Further formal work should begin only if a concrete theoretical defect or a necessary new domain application is identified; no general agent ontology or broader theory expansion is warranted.
