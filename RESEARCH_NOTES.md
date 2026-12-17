@@ -98,6 +98,14 @@ Living research notebook for GTCA 4.4. Preserve failed ideas and counterexamples
 - Added an initial annotated bibliography spanning viability, control barriers, geometric control, hybrid systems, collective dynamics and bargaining.
 - No new theorem or empirical validation is claimed.
 
+
+### 2026-12-18 — Core ontology
+- Added `docs/CORE_ONTOLOGY.md` to define the model boundary, entities, typed relations, conceptual layers and dependency structure.
+- Separated primitive modelling inputs from derived quantities, interpretations, governance choices and evidence claims.
+- Explicitly retained agency functional, friction semantics, compatibility criteria, mutuality/composition and macro-agent validity as open formalisation questions.
+- Linked the ontology from the README and Fundamental Theory; recorded the initial ontology milestone in the roadmap.
+- No new theorem, empirical validation or completed agency functional is claimed.
+
 ## Next work
 
 Prioritise a rigorous mathematical glossary and notation register. Then expand the geometry and agency-measure bibliography. The next substantive technical task should formalise the agency functional: required properties, alternatives to raw reachable-set volume, and conditions under which the local Dini inequality is meaningful.
