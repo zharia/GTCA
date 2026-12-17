@@ -36,6 +36,8 @@ structure Model (Agent State : Type) where
   viable : Agent → State → Prop
   structuralStep : State → State → Prop
   jointStep : State → State → Prop
+  jointStep_sound :
+    ∀ start finish, jointStep start finish → structuralStep start finish
   knowsPossible : Agent → State → State → Prop
   canExecute : Agent → State → State → Prop
   knowledge_sound :
@@ -51,6 +53,17 @@ structure Model (Agent State : Type) where
 def structurallyPossible {Agent State : Type}
     (m : Model Agent State) (start finish : State) : Prop :=
   Reachable m.structuralStep start finish
+
+/-- Joint evolution cannot introduce transitions outside structural possibility. -/
+theorem joint_reachability_implies_structural
+    {Agent State : Type} (m : Model Agent State)
+    (start finish : State)
+    (h : Reachable m.jointStep start finish) :
+    structurallyPossible m start finish := by
+  induction h with
+  | refl state => exact Reachable.refl state
+  | tail _ hStep ih =>
+      exact Reachable.tail ih (m.jointStep_sound _ _ hStep)
 
 /-- An agent has epistemic access to a structurally possible transition. -/
 def epistemicallyAccessible {Agent State : Type}
