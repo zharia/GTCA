@@ -9,6 +9,7 @@ This repository is the cumulative research library for the theory: thesis versio
 ## Start here
 
 - [Fundamental theory and definition](docs/FUNDAMENTAL_THEORY.md)
+- [Core ontology](docs/CORE_ONTOLOGY.md)
 - [GTCA 4.4 revised thesis](GTCA_4.4_Revised_Thesis.md)
 - [Foundational references](REFERENCES.md)
 - [Research notes and open questions](RESEARCH_NOTES.md)
