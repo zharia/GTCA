@@ -43,8 +43,8 @@ knowledge and execution claims to be grounded in structural possibility.
 2. **Aligned objectives can be incompatible.** Two agents have identical
    objective predicates, but the only jointly reachable future fails both
    viability predicates.
-3. **Structural possibility can be unknown.** A future is reachable in the
-   system model while the agent's epistemic-access relation does not contain it.
+3. **Structural possibility can be inaccessible.** A future is reachable in the
+   system model while the agent neither knows of it nor can execute it.
 
 These are counterexamples to invalid implications, not proofs that every
 divergent pair is compatible or every aligned pair is incompatible.
