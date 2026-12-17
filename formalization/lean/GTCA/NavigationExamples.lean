@@ -14,6 +14,7 @@ inductive Place where
   | isolatedAda
   | isolatedBert
   | reunion
+  | trap
   deriving DecidableEq, Repr
 
 open Agent Place
@@ -85,6 +86,20 @@ theorem joint_escape_can_preserve_future_cooperation :
       (by simp [jointEscapeAndReunion])
       (by simp [viable])
   · simp [cooperationPossible]
+
+/--
+Once Ada has reached a viable state, a transition that returns her to the
+non-viable trap is excluded even if Bert remains viable.
+-/
+def destructiveJointStep : Pair → Pair → Prop
+  | (adaEscape, bertEscape), (trap, reunion) => True
+  | _, _ => False
+
+theorem acquired_viability_cannot_be_destroyed :
+    ¬ viabilityPreservingNavigationStep individualStep destructiveJointStep
+        viable ada bert (adaEscape, bertEscape) (trap, reunion) := by
+  simp [viabilityPreservingNavigationStep, navigationStep,
+    destructiveJointStep, separateStep, individualStep, viable]
 
 /-- No joint escape is available directly from the initial configuration. -/
 theorem no_joint_escape_at_origin :
