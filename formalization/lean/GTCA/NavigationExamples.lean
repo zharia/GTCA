@@ -58,9 +58,9 @@ theorem separate_escape_can_preserve_future_cooperation :
   · have h1 : viabilityPreservingNavigationStep separateStructuralStep individualStep jointStep viable ada bert
         (origin, origin) (adaEscape, origin) := by
       simp [viabilityPreservingNavigationStep, separateStructuralStep, navigationStep, separateStep, individualStep, viable]
-    have h2 : viabilityPreservingNavigationStep individualStep jointStep viable ada bert
+    have h2 : viabilityPreservingNavigationStep separateStructuralStep individualStep jointStep viable ada bert
         (adaEscape, origin) (adaEscape, bertEscape) := by
-      simp [viabilityPreservingNavigationStep, navigationStep, separateStep, individualStep, viable]
+      simp [viabilityPreservingNavigationStep, separateStructuralStep, navigationStep, separateStep, individualStep, viable]
     exact Reachable.tail
       (Reachable.tail (Reachable.refl (origin, origin)) h1) h2
   · simp [viable]
