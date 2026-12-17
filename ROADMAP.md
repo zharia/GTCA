@@ -30,6 +30,7 @@ This roadmap consolidates the outstanding work identified in the thesis, fundame
 
 ## Priority 1 — Formalise the agency functional
 
+- [x] Establish a provisional requirements and counterexample specification ([AGENCY_FUNCTIONAL.md](docs/AGENCY_FUNCTIONAL.md)); this is a research scaffold, not completion of the functional.
 - [ ] Define the candidate agency functional independently of its interpretation.
 - [ ] Specify required properties: non-negativity, domain, invariance/covariance, monotonicity where appropriate, continuity or semicontinuity, compositional behaviour and sensitivity to constraints.
 - [ ] Distinguish reachable-set volume from autonomy, freedom, welfare, legitimacy, option quality and practical controllability.
@@ -40,7 +41,7 @@ This roadmap consolidates the outstanding work identified in the thesis, fundame
 - [ ] Establish when the local upper-Dini inequality is meaningful and what it actually guarantees.
 - [ ] Construct counterexamples where volume increases while meaningful agency decreases, and vice versa.
 
-**Deliverables:** Formal agency-functional specification, candidate comparison, worked examples and counterexamples, revised agency-preservation proposition.  
+**Deliverables:** [AGENCY_FUNCTIONAL.md](docs/AGENCY_FUNCTIONAL.md) as the initial research specification; then a formal agency-functional definition, candidate comparison, worked examples and counterexamples, and a revised agency-preservation proposition.  
 **Exit criteria:** Mathematical meaning, assumptions, invariances and failure modes are explicit. Any interpretation as agency is justified narrowly or retained as a hypothesis.
 
 ## Priority 2 — Friction geometry and directional compatibility
