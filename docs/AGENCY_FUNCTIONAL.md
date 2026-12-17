@@ -398,8 +398,9 @@ A policy is robustly feasible over \([0,T]\) only relative to a declared disturb
 \left\{
 \pi\in\Pi_i:
 \begin{array}{l}
-\forall w\in W_i,\;
-\forall x\in\operatorname{Sol}_i(z_0,\pi,w),\\
+\forall w\in W_i:\;
+\operatorname{Sol}_i(z_0,\pi,w)\ne\varnothing,\\
+\text{and }\forall x\in\operatorname{Sol}_i(z_0,\pi,w),\\
 x(t)\in K_i(t)\quad\forall t\in[0,T],\\
 x(T)\in K_i^{\mathrm{term}}
 \end{array}
@@ -408,7 +409,7 @@ x(T)\in K_i^{\mathrm{term}}
 
 \(K_i^{\mathrm{term}}\) is an optional declared terminal/continuation set. If no terminal condition is intended, that absence must be explicit; it must not be mistaken for guaranteed viability after \(T\).
 
-This is a robust, universal-disturbance definition. It is not interchangeable with:
+The non-empty-solution requirement prevents an undefined or impossible evolution from satisfying the condition vacuously. This is a robust, universal-disturbance definition. It is not interchangeable with:
 - nominal feasibility for one disturbance realisation;
 - probabilistic feasibility under a specified probability law;
 - existential reachability of a state;
