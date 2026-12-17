@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 const { title = 'Geometric Theory of Compatible Agency', description = 'Compatibility is not alignment. It is navigable difference.', active = '' } = Astro.props;
-const root = import.meta.env.BASE_URL;
+const root = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const groups = [
   { label: 'The framework', intro: 'Understand the central proposition and the concepts beneath it.', links: [
     ['Overview', 'theory/', 'The central claim, scope and conceptual structure.'],
