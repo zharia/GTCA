@@ -21,7 +21,7 @@ open Agent World
 Different objectives can coexist: Ada and Bert have distinct goal predicates,
 yet a shared reachable state preserves both agents' declared viability.
 -/
-def divergentButCompatible : Model Agent World where
+def divergentButCoViable : Model Agent World where
   objective := fun agent state =>
     match agent, state with
     | .ada, .adaGoal => True
@@ -50,32 +50,32 @@ def divergentButCompatible : Model Agent World where
     exact False.elim h
 
 /-- A concrete counterexample to "objective divergence implies incompatibility". -/
-theorem divergent_objectives_can_be_compatible :
-    objectivesDiverge divergentButCompatible ada bert ∧
-    endpointCoViable divergentButCompatible ada bert origin := by
+theorem divergent_objectives_can_share_a_viable_state :
+    objectivesDiverge divergentButCoViable ada bert ∧
+    endpointCoViable divergentButCoViable ada bert origin := by
   constructor
   · refine ⟨adaGoal, Or.inl ⟨?_, ?_⟩⟩
-    · simp [divergentButCompatible]
-    · simp [divergentButCompatible]
+    · simp [divergentButCoViable]
+    · simp [divergentButCoViable]
   · refine ⟨shared, ?_, ?_, ?_⟩
     · exact Reachable.tail (start := origin) (middle := origin) (finish := shared)
-        (Reachable.refl origin) (by simp [divergentButCompatible])
-    · simp [divergentButCompatible]
-    · simp [divergentButCompatible]
+        (Reachable.refl origin) (by simp [divergentButCoViable])
+    · simp [divergentButCoViable]
+    · simp [divergentButCoViable]
 
 /-- A structurally possible future can remain unknown to an agent. -/
 theorem structural_possibility_can_be_unknown :
-    structurallyPossible divergentButCompatible origin adaGoal ∧
-    ¬ epistemicallyAccessible divergentButCompatible ada origin adaGoal ∧
-    ¬ operationallyAccessible divergentButCompatible ada origin adaGoal := by
+    structurallyPossible divergentButCoViable origin adaGoal ∧
+    ¬ epistemicallyAccessible divergentButCoViable ada origin adaGoal ∧
+    ¬ operationallyAccessible divergentButCoViable ada origin adaGoal := by
   constructor
   · exact Reachable.tail (start := origin) (middle := shared) (finish := adaGoal)
       (Reachable.tail (start := origin) (middle := origin) (finish := shared)
-        (Reachable.refl origin) (by simp [divergentButCompatible]))
-      (by simp [divergentButCompatible])
+        (Reachable.refl origin) (by simp [divergentButCoViable]))
+      (by simp [divergentButCoViable])
   constructor
-  · simp [epistemicallyAccessible, divergentButCompatible]
-  · simp [operationallyAccessible, divergentButCompatible]
+  · simp [epistemicallyAccessible, divergentButCoViable]
+  · simp [operationallyAccessible, divergentButCoViable]
 
 /--
 Aligned objectives do not guarantee compatibility. Each agent has an
@@ -110,7 +110,7 @@ def alignedButIncompatible : Model Agent World where
 A concrete counterexample to "objective alignment implies compatibility",
 even though each agent individually retains a reachable viable future.
 -/
-theorem aligned_objectives_can_be_incompatible :
+theorem aligned_objectives_can_lack_shared_viable_state :
     objectivesAligned alignedButIncompatible ada bert ∧
     structurallyPossible alignedButIncompatible origin adaGoal ∧
     alignedButIncompatible.viable ada adaGoal ∧
