@@ -47,9 +47,14 @@ theorem separate_escape_can_preserve_future_cooperation :
     navigablyCompatible individualStep jointStep viable
       cooperationPossible ada bert (origin, origin) := by
   refine ⟨(adaEscape, bertEscape), (reunion, reunion), ?_, ?_, ?_, ?_, ?_⟩
-  · apply Reachable.tail (Reachable.tail (Reachable.refl (origin, origin)) ?_) ?_
-    · simp [navigationStep, separateStep, individualStep]
-    · simp [navigationStep, separateStep, individualStep]
+  · have h1 : navigationStep individualStep jointStep ada bert
+        (origin, origin) (adaEscape, origin) := by
+      simp [navigationStep, separateStep, individualStep]
+    have h2 : navigationStep individualStep jointStep ada bert
+        (adaEscape, origin) (adaEscape, bertEscape) := by
+      simp [navigationStep, separateStep, individualStep]
+    exact Reachable.tail
+      (Reachable.tail (Reachable.refl (origin, origin)) h1) h2
   · simp [viable]
   · simp [viable]
   · exact Reachable.tail (Reachable.refl (adaEscape, bertEscape))
