@@ -124,3 +124,13 @@ Living research notebook for GTCA 4.4. Preserve failed ideas and counterexamples
 ## Next work
 
 The next substantive task is the agency functional. Begin with a property specification independent of any preferred scalar measure: domain, non-negativity, invariance/covariance, monotonicity conditions, continuity or semicontinuity, compositional behaviour, robustness and sensitivity to constraints. Compare reachable volume with topology/connectivity, controllability, task-relevant option quality and robust reachable subsets. Then test counterexamples and determine exactly when the local upper-Dini inequality is meaningful. Do not resolve the open `N` or `i` notation by guesswork; those require an explicit mathematical choice.
+
+
+### 2026-12-18 — GTCA-specific symbol namespace
+
+- Added a provisional Malayalam symbol registry using single Unicode code-point identifiers as an opaque GTCA namespace.
+- Explicitly excluded lexical meanings, transliteration and dictionary treatment from the notation scheme.
+- Separated provisional primitive construct-family assignments from unallocated reserve symbols and derived constructs.
+- Preserved conventional mathematical notation and existing 4.4 symbol meanings; no thesis equation was renamed or changed.
+- Added uniqueness, typing, versioning and rendering requirements. Assignments remain provisional pending formal construct definitions and acceptance.
+- No mathematical theorem or empirical validation is claimed.
