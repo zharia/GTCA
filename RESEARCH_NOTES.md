@@ -1,0 +1,103 @@
+# GTCA — Research Notes and Open Questions
+
+Living research notebook for GTCA 4.4. Preserve failed ideas and counterexamples rather than silently replacing them.
+
+## Initial position
+
+**GTCA DEFINITION:** Compatibility is navigability under persistent difference, with sufficient preservation of viable future agency.
+
+**GTCA PROPOSITION:** Distinct agents can remain compatible without agreement or convergence of objectives if interaction leaves mutually navigable trajectories and does not destroy the conditions of meaningful future agency.
+
+**SCOPE LIMIT:** This is not a universal theory of cooperation, equity, safety, consensus or conflict resolution.
+
+**4.4 STRUCTURAL CHANGE:** The model must test its own abstraction. Individual agents are not always the correct units for collective phenomena such as flocking, consensus and dense swarms.
+
+## Priority research questions
+
+### 1. Directional compatibility
+- Clarify the operational meaning and sign convention of the friction one-form F_B.
+- Specify regularity, coordinate invariance and metric dependence.
+- Characterise zero-friction and ill-conditioned regimes.
+- Test whether the directional statistic adds predictive value beyond scalar objective alignment.
+
+### 2. Friction and integrability
+- Define the regularity class of F_B.
+- Identify when the one-form is exact, closed or neither.
+- Determine which properties of non-exact friction matter to GTCA.
+- For physical applications, derive admissibility from passivity and the relevant plant model rather than assigning arbitrary friction fields.
+
+### 3. Agency as reachable capacity
+- Compare volume, dimension, connectivity, controllability rank and task-relevant reachable capacity.
+- Determine whether option quality matters in addition to option quantity.
+- Treat dimension changes and stratified spaces explicitly.
+- Separate interaction-induced contraction from metric change, geometric focusing and exogenous resource loss.
+
+**Central open question:** What properties must an agency functional satisfy to represent future agency rather than merely reachable volume?
+
+### 4. Viability and control
+- State the system class for each barrier condition.
+- Distinguish relative-degree-one, higher-relative-degree and hybrid cases.
+- Specify solver selection and infeasibility handling.
+- Quantify how slack variables degrade guarantees.
+- Include actuator lag, inertia and execution residuals where material.
+
+### 5. Reachability approximation
+- Compare certified outer/inner approximations, reachable tubes, sampling and learned surrogates.
+- Specify the safety meaning of each approximation.
+- Test multi-horizon conflicts, delayed tipping and non-ergodic dynamics.
+
+### 6. Collective regimes and macro-agents
+- Define domain-specific indicators for weakly coupled, coordinated and collective regimes.
+- Compare individual-agent, cluster, mean-field and macro-agent models.
+- Test transitions around flock splitting, milling, consensus and phase changes.
+- Preserve internal heterogeneity and dissent measures when a collective is modelled externally as one agent.
+
+**Central open question:** What evidence is sufficient to justify a macro-agent abstraction for a specified external interaction?
+
+## Falsification matrix
+
+| Claim | Test | Evidence against |
+|---|---|---|
+| Directional compatibility adds predictive value beyond scalar alignment. | Matched experiments separating objective similarity and directional interaction. | No incremental predictive value or consistent harm. |
+| Agency-aware constraints improve prediction/prevention of future-choice collapse. | Compare against controls without agency constraints. | No improvement or reliable worsening. |
+| Active probing improves prediction at bounded cost. | Measure information gain, action cost and downstream decision quality. | Probing is dominated or yields no net benefit. |
+| Strong co-adaptation can destabilise interaction without robust/dissipative structure. | Controlled comparisons across adaptation-rate ratios. | Comparable systems remain stable without the proposed structure. |
+| GTCA outperforms scalar/instantaneous baselines where its abstraction is appropriate. | Matched benchmark suite and out-of-sample evaluation. | No robust predictive or control advantage. |
+| Abstraction selection distinguishes individual from collective regimes. | Compare predictive performance and residuals across levels. | Competing abstractions consistently outperform. |
+
+## Methodological cautions
+
+- Do not treat formal analogy as derivation.
+- Do not infer normative conclusions from mathematical feasibility.
+- Do not equate a safe set with an agency-preserving set without proof.
+- Do not assume a scalar measure captures topology or quality of future options.
+- Do not assume consensus is compatible or disagreement incompatible.
+- Do not use a mean-field approximation as an individual guarantee.
+- Do not infer that reduced internal degrees of freedom are necessarily coercive or voluntary.
+- Do not treat a certificate as proof that the model captures reality.
+- Record negative results and counterexamples.
+
+## Source-to-theory map
+
+| GTCA topic | Foundational source cluster |
+|---|---|
+| Viability and future options | Aubin; viability kernels; differential inclusions |
+| Barrier constraints and controller synthesis | Ames et al.; Xu et al. |
+| Non-holonomic reachability | Agrachev and Sachkov; Bloch |
+| Hybrid flows and resets | Goebel, Sanfelice and Teel |
+| Flocking and collective regimes | Olfati-Saber; Cucker and Smale |
+| Consensus and network topology | Olfati-Saber, Fax and Murray |
+| Bargaining after viability | Nash |
+| Metric and agency measures | Riemannian geometry; differential forms; geometric measure theory |
+
+## Research log
+
+### 2026-12-17 — Repository initialisation
+- Established the supplied GTCA 4.4 thesis as the intended versioned baseline.
+- Added the canonical definition and layered conceptual overview.
+- Added an initial annotated bibliography spanning viability, control barriers, geometric control, hybrid systems, collective dynamics and bargaining.
+- No new theorem or empirical validation is claimed.
+
+## Next work
+
+Prioritise a rigorous mathematical glossary and notation register. Then expand the geometry and agency-measure bibliography. The next substantive technical task should formalise the agency functional: required properties, alternatives to raw reachable-set volume, and conditions under which the local Dini inequality is meaningful.
