@@ -172,17 +172,62 @@ def isolatedStructuralStep : Pair → Pair → Prop
   | _, _ => False
 
 
-def noCooperation : Pair → Prop := fun _ => False
+def remoteCooperationPossible : Pair → Prop
+  | (.reunion, .reunion) => True
+  | _ => False
 
 def isolatedViability : Agent → Place → Prop
   | .ada, .isolatedAda => True
   | .bert, .isolatedBert => True
+  | .ada, .reunion => True
+  | .bert, .reunion => True
   | _, _ => False
 
+/-- The escape transitions in this model cannot reach the remote reunion. -/
+theorem isolated_escape_cannot_reach_reunion {finish : Pair}
+    (h : Reachable
+      (viabilityPreservingNavigationStep isolatedStructuralStep isolatedIndividualStep
+        noJointTransitions isolatedViability ada bert)
+      (origin, origin) finish) :
+    finish ≠ (reunion, reunion) := by
+  intro hEq
+  subst finish
+  induction h with
+  | refl => simp
+  | @tail start middle finish hReach hStep ih =>
+      cases middle with
+      | mk a b =>
+          cases a <;> cases b <;>
+            simp [viabilityPreservingNavigationStep, isolatedStructuralStep] at hStep
+
+/-- With no joint transitions, every admissible joint path is reflexive. -/
+theorem no_joint_route_changes_no_state {start finish : Pair}
+    (h : ReachableWhile
+      (fun x y => noJointTransitions x y ∧ isolatedStructuralStep x y)
+      (fun state => isolatedViability ada state.1 ∧ isolatedViability bert state.2)
+      start finish) :
+    start = finish := by
+  induction h with
+  | refl => rfl
+  | @tail start middle finish hPath hStep hViable ih =>
+      simp [noJointTransitions] at hStep
+
+/--
+Both agents can escape and remain viable, and a viable reunion exists elsewhere,
+but no structurally admissible joint route connects the escaped pair to it.
+-/
 theorem separate_survival_without_reconnection_is_not_compatibility :
     ¬ navigablyCompatible isolatedStructuralStep isolatedIndividualStep noJointTransitions
-        isolatedViability noCooperation ada bert (origin, origin) := by
-  simp [navigablyCompatible, noCooperation]
+        isolatedViability remoteCooperationPossible ada bert (origin, origin) := by
+  intro h
+  rcases h with ⟨escaped, reunionState, hEscape, hAda, hBert, hFuture, hCoop⟩
+  have hSame : escaped = reunionState := no_joint_route_changes_no_state hFuture
+  have hRemote : reunionState = (reunion, reunion) := by
+    cases reunionState with
+    | mk a b =>
+        cases a <;> cases b <;> simp [remoteCooperationPossible] at hCoop ⊢
+  have hEscaped : escaped = (reunion, reunion) := hSame.trans hRemote
+  exact isolated_escape_cannot_reach_reunion hEscape hEscaped
 
 
 /--
