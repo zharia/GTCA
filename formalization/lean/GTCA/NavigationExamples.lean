@@ -193,11 +193,13 @@ theorem isolated_escape_cannot_reach_reunion {finish : Pair}
   intro hEq
   cases h with
   | refl => simp at hEq
-  | @tail start middle finish hReach hStep =>
-      cases middle with
-      | mk a b =>
-          cases a <;> cases b <;>
-            simp [viabilityPreservingNavigationStep, isolatedStructuralStep] at hStep
+  | tail hReach hStep =>
+      rcases hStep with ⟨hStructural, hNavigation, hPreserved⟩
+      cases hReach with
+      | refl =>
+          cases hStructural
+      | tail hPrefix hPrevious =>
+          cases hStructural
 
 /-- With no joint transitions, every admissible joint path is reflexive. -/
 theorem no_joint_route_changes_no_state {start finish : Pair}
@@ -206,10 +208,10 @@ theorem no_joint_route_changes_no_state {start finish : Pair}
       (fun state => isolatedViability ada state.1 ∧ isolatedViability bert state.2)
       start finish) :
     start = finish := by
-  induction h with
-  | refl state hAdmissible => rfl
-  | tail hPath hStep hAdmissible ih =>
-      simp [noJointTransitions] at hStep
+  cases h with
+  | refl => rfl
+  | tail hPath hStep hAdmissible =>
+      exact False.elim hStep.1
 
 /--
 Both agents can escape and remain viable, and a viable reunion exists elsewhere,
