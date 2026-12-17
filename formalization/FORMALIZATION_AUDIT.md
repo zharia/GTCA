@@ -88,14 +88,12 @@ The current examples establish:
 6. separate survival without reconnection is insufficient;
 7. structural navigability need not be known or executable.
 
-Two requested boundary cases remain absent as explicit examples:
+The two additional boundary cases are now explicit:
 
-- **Mixed escape:** one agent escapes independently and the other subsequently joins, followed by a viable joint route.
-- **Escape without reconnection:** escape and individual viability are possible, but no viable future joint route to cooperation exists.
+- **Mixed escape:** `one_agent_can_escape_before_joint_reconnection` has Ada escape independently, followed by a joint transition that brings Bert alongside, and then a viable future joint route.
+- **Escape without reconnection:** `separate_survival_without_reconnection_is_not_compatibility` gives both agents individually viable escape states and declares a viable reunion elsewhere, but provides no joint transition connecting the escaped pair to that reunion. The proof establishes the missing route rather than relying on cooperation being impossible everywhere.
 
-The second is logically close to the existing isolated-survival counterexample, but an explicit model with a genuine escape route and no reconnection would make the boundary sharper. Neither omission changes the definition; both are worthwhile small tests in the next stage.
-
-The case where neither agent can escape alone but joint escape is possible is already represented by `joint_escape_can_preserve_future_cooperation` together with `no_joint_escape_at_origin`: neither individual transition is available from the origin, while a joint transition is.
+The case where neither agent can escape alone but joint escape is possible is represented by `joint_escape_can_preserve_future_cooperation` together with `no_joint_escape_at_origin`: neither individual transition is available from the origin, while a joint transition is.
 
 ## Audit disposition
 
