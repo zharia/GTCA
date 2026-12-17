@@ -193,3 +193,14 @@ No universal agency scalar, exhaustive taxonomy, additional foundational layer o
 - Proved that every immediate joint successor of that witness is non-viable for both agents.
 - This establishes that the current predicate cannot, by itself, support a claim of persistent compatibility or guaranteed preservation of future agency.
 - The result does not introduce a new theoretical dimension. It exposes a quantifier/horizon gap in the existing formal criterion. Any revision must be grounded in the thesis's existing commitment to viable future agency.
+
+
+### 2026-12-18 — Escape and reconnection formalisation
+- Added an experimental Lean navigation criterion over paired local agent states.
+- The escape witness permits a route composed of joint transitions and separate individual moves; both agents must be viable at the reached pair of local states.
+- The criterion additionally requires a jointly reachable state at which cooperation is possible. This separates independent survival from retained cooperative potential.
+- Added a positive countermodel: Ada and Bert escape independently, remain viable, and later reach a cooperative reunion state, despite no direct joint escape from the origin.
+- Added the negative counterpart: independently viable isolated states do not satisfy the criterion when no cooperative reconnection is possible.
+- The criterion is explicitly experimental and does not replace `compatible` or revise the canonical GTCA 4.4 thesis.
+- Important modelling boundary: the example represents future cooperation as a jointly reachable reunion state. This is a sufficient toy representation, not a claim that every real form of renewed cooperation requires literal state reunion.
+- CI is pending for the new Lean examples at the time of this entry.
