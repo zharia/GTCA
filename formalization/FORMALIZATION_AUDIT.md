@@ -23,7 +23,7 @@ The principal semantic dependency is the domain-supplied `viable` predicate. Lea
 
 | GTCA 4.4 proposition | Lean representation | Status and qualification |
 |---|---|---|
-| Compatibility is not objective alignment | `objectivesAligned`, `objectivesDiverge`; examples in `GTCA/Examples.lean` | Directly represented as predicates over the declared state space. Examples refute alignment/divergence as sufficient classification tests. |
+| Compatibility is not objective alignment | `objectivesAligned`, `objectivesDiverge`; `divergent_objectives_can_be_navigably_compatible` in `GTCA/NavigationExamples.lean` | Directly represented. The navigation example now proves full structural compatibility with distinct objective predicates on the same state space. |
 | Structural possibility is distinct from knowledge and execution | `structurallyPossible`, `epistemicallyAccessible`, `operationallyAccessible`; soundness theorems | Directly represented at the finite transition-relation level. Structural possibility does not imply either form of access. |
 | Agents retain viable future agency | `viable`; pathwise preservation in `viabilityPreservingNavigationStep` and `ReachableWhile` | Represented as a domain-supplied predicate. Its substantive meaning and adequacy are not derived by Lean. |
 | Escape may be joint or separate | `navigationStep`, `separateStep` | Directly represented in the pair-state transition model. A route may mix the two forms. |
@@ -80,8 +80,8 @@ The criterion is for two agents. It does not establish that all pairs in a group
 
 The current examples establish:
 
-1. divergent objectives can coexist with viable states;
-2. aligned objectives do not guarantee shared viability;
+1. divergent objectives can coexist with viable states (endpoint baseline);
+2. aligned objectives do not guarantee shared viability (endpoint baseline);
 3. separate escape can preserve viability and a future joint route;
 4. joint escape can preserve viability and a future joint route;
 5. already-acquired viability cannot be destroyed during escape;
