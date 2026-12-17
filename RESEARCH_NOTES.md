@@ -211,5 +211,6 @@ No universal agency scalar, exhaustive taxonomy, additional foundational layer o
 - Added a Lean countermodel in which separate escape preserves individual viability and a structurally reachable cooperative reunion.
 - In the same model, Bert neither knows of nor can execute the reconnection transition.
 - Proved that structural navigability does not imply epistemic or operational access.
-- This preserves the distinction between latent structural possibility and an agent's known or executable options. It does not claim that an inaccessible route is practically usable.
-- The navigation criterion remains experimental; the result does not revise the canonical GTCA 4.4 definition.
+- This preserves the distinction between latent structural possibility and an agent's known or executable options.
+- Decision: structural compatibility is sufficient for compatibility. A structurally available route may establish compatibility when it satisfies the declared viability and interaction conditions, whether or not an agent knows of it or can execute it. Access affects discovery and realisation, not the structural classification.
+- No separate effective-compatibility category is introduced. The navigation criterion remains experimental; this decision does not silently promote it or revise the canonical GTCA 4.4 definition.
