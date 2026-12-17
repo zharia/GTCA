@@ -1,5 +1,6 @@
 name: Deploy GTCA website
 # Static Astro site; deploy the generated dist/ artifact.
+# The build is intentionally isolated from the Lean formalisation workflow.
 on:
   push:
     branches: [main]
