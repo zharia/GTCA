@@ -55,7 +55,8 @@ theorem divergent_objectives_can_be_compatible :
     · simp [divergentButCompatible]
     · simp [divergentButCompatible]
   · refine ⟨shared, ?_, ?_, ?_⟩
-    · exact Reachable.tail (Reachable.refl origin) (by simp [divergentButCompatible])
+    · exact Reachable.tail (start := origin) (middle := origin) (finish := shared)
+        (Reachable.refl origin) (by simp [divergentButCompatible])
     · simp [divergentButCompatible]
     · simp [divergentButCompatible]
 
@@ -64,9 +65,10 @@ theorem structural_possibility_can_be_unknown :
     structurallyPossible divergentButCompatible origin adaGoal ∧
     ¬ epistemicallyAccessible divergentButCompatible ada origin adaGoal := by
   constructor
-  · apply Reachable.tail
-      (Reachable.tail (Reachable.refl origin) (by simp [divergentButCompatible]))
-    · simp [divergentButCompatible]
+  · exact Reachable.tail (start := origin) (middle := shared) (finish := adaGoal)
+      (Reachable.tail (start := origin) (middle := origin) (finish := shared)
+        (Reachable.refl origin) (by simp [divergentButCompatible]))
+      (by simp [divergentButCompatible])
   · simp [epistemicallyAccessible, divergentButCompatible]
 
 /--
