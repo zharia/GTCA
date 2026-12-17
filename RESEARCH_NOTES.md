@@ -151,3 +151,13 @@ The next substantive task is the agency functional. Begin with a property specif
 3. Determine which profile components admit a meaningful partial order and which remain incomparable.
 4. Resolve the exact preservation claim and its scalar/profile distinction before revising any thesis equation.
 5. Only then assess whether a scalar agency proxy can be justified for a bounded application.
+
+
+### 2026-12-18 — Structural freedom is not epistemic or operational access
+
+- Adopted the user's correction: unknown degrees of freedom remain structurally valuable and may affect system behaviour regardless of agent awareness.
+- Reframed the policy-quotient construction as an operational-access model, not the complete ontology of future possibility.
+- Added distinct typed layers: structural possibility space, epistemic access relation and operationally realisable option space.
+- Explicitly distinguished option discovery (epistemic change) from option creation (change to system feasibility).
+- Prohibited collapsing these layers into a single score by default. Any later profile, partial order or scalarisation requires explicit typing and a declared purpose.
+- Added counterexample obligations for latent structural capacity, discoverability, knowledge without authority, unreflective control capability and collective options.
