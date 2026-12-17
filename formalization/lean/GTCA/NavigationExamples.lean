@@ -1,0 +1,87 @@
+import GTCA.Navigation
+
+namespace GTCA.NavigationExamples
+
+inductive Agent where
+  | ada
+  | bert
+  deriving DecidableEq, Repr
+
+inductive Place where
+  | origin
+  | adaEscape
+  | bertEscape
+  | isolatedAda
+  | isolatedBert
+  | reunion
+  deriving DecidableEq, Repr
+
+open Agent Place
+open GTCA
+open GTCA.Navigation
+
+abbrev Pair := PairState Place
+
+def individualStep : Agent → Place → Place → Prop
+  | .ada, .origin, .adaEscape => True
+  | .bert, .origin, .bertEscape => True
+  | _, _, _ => False
+
+def jointStep : Pair → Pair → Prop
+  | (.adaEscape, .bertEscape), (.reunion, .reunion) => True
+  | _, _ => False
+
+def viable : Agent → Place → Prop
+  | .ada, .adaEscape => True
+  | .bert, .bertEscape => True
+  | .ada, .reunion => True
+  | .bert, .reunion => True
+  | _, _ => False
+
+def cooperationPossible : Pair → Prop
+  | (.reunion, .reunion) => True
+  | _ => False
+
+/-- Separate escape preserves viability and a later route to cooperation. -/
+theorem separate_escape_can_preserve_future_cooperation :
+    navigablyCompatible individualStep jointStep viable
+      cooperationPossible ada bert (origin, origin) := by
+  refine ⟨(adaEscape, bertEscape), (reunion, reunion), ?_, ?_, ?_, ?_, ?_⟩
+  · apply Reachable.tail (Reachable.tail (Reachable.refl (origin, origin)) ?_) ?_
+    · simp [navigationStep, separateStep, individualStep]
+    · simp [navigationStep, separateStep, individualStep]
+  · simp [viable]
+  · simp [viable]
+  · exact Reachable.tail (Reachable.refl (adaEscape, bertEscape))
+      (by simp [jointStep])
+  · simp [cooperationPossible]
+
+/-- No joint escape is available directly from the initial configuration. -/
+theorem no_joint_escape_at_origin :
+    ∀ next, ¬ jointStep (origin, origin) next := by
+  intro next h
+  cases next with
+  | mk a b =>
+    cases a <;> cases b <;> simp [jointStep] at h
+
+/-- Independent survival without any cooperative reconnection is insufficient. -/
+def isolatedIndividualStep : Agent → Place → Place → Prop
+  | .ada, .origin, .isolatedAda => True
+  | .bert, .origin, .isolatedBert => True
+  | _, _, _ => False
+
+def noJointTransitions : Pair → Pair → Prop := fun _ _ => False
+
+def noCooperation : Pair → Prop := fun _ => False
+
+def isolatedViability : Agent → Place → Prop
+  | .ada, .isolatedAda => True
+  | .bert, .isolatedBert => True
+  | _, _ => False
+
+theorem separate_survival_without_reconnection_is_not_compatibility :
+    ¬ navigablyCompatible isolatedIndividualStep noJointTransitions
+        isolatedViability noCooperation ada bert (origin, origin) := by
+  simp [navigablyCompatible, noCooperation]
+
+end GTCA.NavigationExamples
