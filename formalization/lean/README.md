@@ -94,7 +94,7 @@ GTCA/NavigationExamples.lean proves:
 
 1. divergent objective predicates do not prevent structural compatibility;
 2. separate escape can preserve both agents' viability and a future joint route;
-2. joint escape can do the same;
+3. joint escape can do the same;
 4. one agent can escape independently before a joint transition brings the
    other alongside;
 5. acquired viability cannot be destroyed by a later escape transition;
