@@ -23,19 +23,6 @@ inductive Reachable {State : Type} (step : State → State → Prop) :
       step middle finish →
       Reachable step start finish
 
-namespace Reachable
-
-theorem trans
-    {State : Type} {step : State → State → Prop}
-    {a b c : State}
-    (hab : Reachable step a b)
-    (hbc : Reachable step b c) :
-    Reachable step a c := by
-  induction hbc with
-  | refl _ => exact hab
-  | tail _ hmid ih hstep => exact .tail ih hstep
-
-end Reachable
 
 /--
 A model keeps system-level possibility, agent knowledge, and agent execution
