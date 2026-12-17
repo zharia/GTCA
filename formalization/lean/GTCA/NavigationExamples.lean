@@ -101,6 +101,41 @@ theorem joint_escape_can_preserve_future_cooperation :
   · simp [cooperationPossible]
 
 /--
+Mixed escape: Ada first leaves the trap independently; a joint transition
+then brings Bert alongside her, followed by a viable future joint route.
+-/
+def mixedJointStep : Pair → Pair → Prop
+  | (adaEscape, origin), (adaEscape, bertEscape) => True
+  | (adaEscape, bertEscape), (reunion, reunion) => True
+  | _, _ => False
+
+def mixedStructuralStep : Pair → Pair → Prop
+  | (origin, origin), (adaEscape, origin) => True
+  | (adaEscape, origin), (adaEscape, bertEscape) => True
+  | (adaEscape, bertEscape), (reunion, reunion) => True
+  | _, _ => False
+
+theorem one_agent_can_escape_before_joint_reconnection :
+    navigablyCompatible mixedStructuralStep individualStep mixedJointStep viable
+      cooperationPossible ada bert (origin, origin) := by
+  refine ⟨(adaEscape, bertEscape), (reunion, reunion), ?_, ?_, ?_, ?_, ?_⟩
+  · have h1 : viabilityPreservingNavigationStep mixedStructuralStep individualStep mixedJointStep viable ada bert
+        (origin, origin) (adaEscape, origin) := by
+      simp [viabilityPreservingNavigationStep, mixedStructuralStep, navigationStep, separateStep, individualStep, viable]
+    have h2 : viabilityPreservingNavigationStep mixedStructuralStep individualStep mixedJointStep viable ada bert
+        (adaEscape, origin) (adaEscape, bertEscape) := by
+      simp [viabilityPreservingNavigationStep, mixedStructuralStep, navigationStep, mixedJointStep, separateStep, individualStep, viable]
+    exact Reachable.tail (Reachable.tail (Reachable.refl (origin, origin)) h1) h2
+  · simp [viable]
+  · simp [viable]
+  · exact ReachableWhile.tail
+      (ReachableWhile.refl (adaEscape, bertEscape) (by simp [viable]))
+      (by simp [mixedJointStep, mixedStructuralStep])
+      (by simp [viable])
+  · simp [cooperationPossible]
+
+
+/--
 Once Ada has reached a viable state, a transition that returns her to the
 non-viable trap is excluded even if Bert remains viable.
 -/
