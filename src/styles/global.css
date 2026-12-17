@@ -44,3 +44,9 @@
  .nav-cta{align-self:flex-start;margin-top:14px}
 }
 @media(prefers-reduced-motion:reduce){.mega-menu,.chevron{transition:none}}
+
+.nav-group:hover .mega-menu{opacity:1;visibility:visible;transform:translateY(0)}
+.nav-group:hover .chevron{transform:rotate(180deg)}
+.nav-trigger:focus-visible,.menu-toggle:focus-visible,.nav-home:focus-visible,.nav-cta:focus-visible{outline:2px solid var(--cyan);outline-offset:5px}
+.application-next{display:flex;flex-wrap:wrap;gap:28px;margin-top:38px}
+@media(max-width:640px){.nav-group:hover .mega-menu{display:none}.nav-group.menu-open:hover .mega-menu{display:grid}.application-next{display:grid;gap:10px}}
