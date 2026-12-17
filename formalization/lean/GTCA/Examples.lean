@@ -78,17 +78,25 @@ theorem structural_possibility_can_be_unknown :
   · simp [operationallyAccessible, divergentButCompatible]
 
 /--
-Aligned objectives do not guarantee compatibility: the only joint future is
-a trap in which neither agent retains its declared viable agency.
+Aligned objectives do not guarantee compatibility. Each agent has an
+individually reachable viable future, but those futures are distinct: there
+is no single reachable state at which both agents remain viable.
 -/
 def alignedButIncompatible : Model Agent World where
-  objective := fun _ state => state = adaGoal
-  viable := fun _ _ => False
-  structuralStep := fun start finish => start = origin ∧ finish = trap
-  jointStep := fun start finish => start = origin ∧ finish = trap
+  objective := fun _ state => state = adaGoal ∨ state = bertGoal
+  viable := fun agent state =>
+    match agent, state with
+    | .ada, .adaGoal => True
+    | .bert, .bertGoal => True
+    | _, _ => False
+  structuralStep := fun start finish =>
+    (start = .origin ∧ finish = .adaGoal) ∨
+    (start = .origin ∧ finish = .bertGoal) ∨
+    (start = .origin ∧ finish = .trap)
+  jointStep := fun start finish => start = .origin ∧ finish = .trap
   jointStep_sound := by
     intro start finish h
-    exact h
+    exact Or.inr (Or.inr h)
   knowsPossible := fun _ _ _ => False
   canExecute := fun _ _ _ => False
   knowledge_sound := by
@@ -98,17 +106,31 @@ def alignedButIncompatible : Model Agent World where
     intro agent start finish h
     exact False.elim h
 
-/-- A concrete counterexample to "objective alignment implies compatibility". -/
+/--
+A concrete counterexample to "objective alignment implies compatibility",
+even though each agent individually retains a reachable viable future.
+-/
 theorem aligned_objectives_can_be_incompatible :
     objectivesAligned alignedButIncompatible ada bert ∧
+    structurallyPossible alignedButIncompatible origin adaGoal ∧
+    alignedButIncompatible.viable ada adaGoal ∧
+    structurallyPossible alignedButIncompatible origin bertGoal ∧
+    alignedButIncompatible.viable bert bertGoal ∧
     ¬ compatible alignedButIncompatible ada bert origin := by
   constructor
   · intro state
     rfl
+  constructor
+  · exact Reachable.tail (Reachable.refl origin) (by simp [alignedButIncompatible])
+  constructor
+  · simp [alignedButIncompatible]
+  constructor
+  · exact Reachable.tail (Reachable.refl origin) (by simp [alignedButIncompatible])
+  constructor
+  · simp [alignedButIncompatible]
   · intro h
     rcases h with ⟨future, reachable, adaViable, bertViable⟩
-    exact adaViable
-
+    cases future <;> simp [alignedButIncompatible] at adaViable bertViable
 
 /--
 A local compatibility witness need not preserve viability beyond that witness.
