@@ -214,3 +214,15 @@ No universal agency scalar, exhaustive taxonomy, additional foundational layer o
 - This preserves the distinction between latent structural possibility and an agent's known or executable options.
 - Decision: structural compatibility is sufficient for compatibility. A structurally available route may establish compatibility when it satisfies the declared viability and interaction conditions, whether or not an agent knows of it or can execute it. Access affects discovery and realisation, not the structural classification.
 - No separate effective-compatibility category is introduced. The navigation criterion remains experimental; this decision does not silently promote it or revise the canonical GTCA 4.4 definition.
+
+
+### 2026-12-18 — First bounded domain instantiation: single-lane robot passage
+- Added `formalization/lean/GTCA/Applications/SingleLanePassage.lean`.
+- Modelled two robots approaching a narrow passage from opposite ends, with distinct destination objectives.
+- The route has Alpha yield into a passing bay, Beta traverse, Alpha traverse, and both enter separate slots in a shared staging yard.
+- Proved that the divergent objectives coexist with structural compatibility under the declared transition and viability predicates.
+- Proved that the passage route preserves distinct zone occupancy, and that a future joint staging transition remains available.
+- Added the application to the Lean executable and documented its assumptions and limitations.
+- Lean CI passed on the resulting repository head.
+- **Limit:** this is a finite zone-level graph, not continuous robot dynamics, a collision controller, a physical reachability certificate or empirical evidence. It does not validate the GTCA directional-friction statistic or agency functional.
+- This is the first domain instantiation, not completion of the robotic case study in Priority 10.
