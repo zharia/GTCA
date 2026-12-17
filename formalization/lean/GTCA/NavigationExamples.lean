@@ -61,6 +61,27 @@ theorem separate_escape_can_preserve_future_cooperation :
       (by simp [jointStep])
   · simp [cooperationPossible]
 
+/-- A joint transition can also carry both agents out of the trap together. -/
+def jointEscapeAndReunion : Pair → Pair → Prop
+  | (origin, origin), (adaEscape, bertEscape) => True
+  | (adaEscape, bertEscape), (reunion, reunion) => True
+  | _, _ => False
+
+/-- Joint escape preserves individual viability and a later cooperative route. -/
+theorem joint_escape_can_preserve_future_cooperation :
+    navigablyCompatible individualStep jointEscapeAndReunion viable
+      cooperationPossible ada bert (origin, origin) := by
+  refine ⟨(adaEscape, bertEscape), (reunion, reunion), ?_, ?_, ?_, ?_, ?_⟩
+  · have h1 : navigationStep individualStep jointEscapeAndReunion ada bert
+        (origin, origin) (adaEscape, bertEscape) := by
+      simp [navigationStep, jointEscapeAndReunion]
+    exact Reachable.tail (Reachable.refl (origin, origin)) h1
+  · simp [viable]
+  · simp [viable]
+  · exact Reachable.tail (Reachable.refl (adaEscape, bertEscape))
+      (by simp [jointEscapeAndReunion])
+  · simp [cooperationPossible]
+
 /-- No joint escape is available directly from the initial configuration. -/
 theorem no_joint_escape_at_origin :
     ∀ next, ¬ jointStep (origin, origin) next := by
