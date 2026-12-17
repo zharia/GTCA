@@ -47,12 +47,12 @@ theorem separate_escape_can_preserve_future_cooperation :
     navigablyCompatible individualStep jointStep viable
       cooperationPossible ada bert (origin, origin) := by
   refine ⟨(adaEscape, bertEscape), (reunion, reunion), ?_, ?_, ?_, ?_, ?_⟩
-  · have h1 : navigationStep individualStep jointStep ada bert
+  · have h1 : viabilityPreservingNavigationStep individualStep jointStep viable ada bert
         (origin, origin) (adaEscape, origin) := by
-      simp [navigationStep, separateStep, individualStep]
-    have h2 : navigationStep individualStep jointStep ada bert
+      simp [viabilityPreservingNavigationStep, navigationStep, separateStep, individualStep, viable]
+    have h2 : viabilityPreservingNavigationStep individualStep jointStep viable ada bert
         (adaEscape, origin) (adaEscape, bertEscape) := by
-      simp [navigationStep, separateStep, individualStep]
+      simp [viabilityPreservingNavigationStep, navigationStep, separateStep, individualStep, viable]
     exact Reachable.tail
       (Reachable.tail (Reachable.refl (origin, origin)) h1) h2
   · simp [viable]
@@ -74,9 +74,9 @@ theorem joint_escape_can_preserve_future_cooperation :
     navigablyCompatible individualStep jointEscapeAndReunion viable
       cooperationPossible ada bert (origin, origin) := by
   refine ⟨(adaEscape, bertEscape), (reunion, reunion), ?_, ?_, ?_, ?_, ?_⟩
-  · have h1 : navigationStep individualStep jointEscapeAndReunion ada bert
+  · have h1 : viabilityPreservingNavigationStep individualStep jointEscapeAndReunion viable ada bert
         (origin, origin) (adaEscape, bertEscape) := by
-      simp [navigationStep, jointEscapeAndReunion]
+      simp [viabilityPreservingNavigationStep, navigationStep, jointEscapeAndReunion, viable]
     exact Reachable.tail (Reachable.refl (origin, origin)) h1
   · simp [viable]
   · simp [viable]
