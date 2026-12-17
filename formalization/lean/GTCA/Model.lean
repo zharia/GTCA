@@ -6,7 +6,7 @@ This file formalises only the minimal relational skeleton:
   * epistemic access to structural possibilities;
   * operational access to structural possibilities;
   * viable future agency;
-  * compatibility under joint evolution.
+  * compatibility under structural reachability.
 
 It deliberately does not formalise the thesis' differential-geometric
 friction statistic or claim a universal agency functional.
@@ -104,14 +104,15 @@ def objectivesDiverge {Agent State : Type}
     (m.objective b state ∧ ¬ m.objective a state)
 
 /--
-The agents retain viable future agency at a state jointly reachable from the
-current state. This is a deliberately minimal, model-relative compatibility
-criterion, not the final universal GTCA criterion.
+The agents retain viable future agency at a state structurally reachable from
+the current state. Agent knowledge and execution do not gate this structural
+classification. This is a deliberately minimal, model-relative criterion, not
+the final universal GTCA criterion.
 -/
 def compatible {Agent State : Type}
     (m : Model Agent State) (a b : Agent) (current : State) : Prop :=
   ∃ future,
-    Reachable m.jointStep current future ∧
+    Reachable m.structuralStep current future ∧
     m.viable a future ∧
     m.viable b future
 
