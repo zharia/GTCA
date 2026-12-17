@@ -28,8 +28,9 @@ The project uses Lean core only; Mathlib is not required.
 - a constraint that every joint transition is also a structurally possible
   transition, with a checked theorem lifting joint reachability to structural
   reachability;
-- a deliberately minimal compatibility predicate: a jointly reachable future
-  state at which both agents retain their declared viability.
+- a deliberately minimal structural-compatibility predicate: a structurally
+  reachable future state at which both agents retain their declared viability;
+  agent knowledge and execution are not prerequisites for this classification.
 
 The three access notions remain distinct. Structural possibility does not imply
 that an agent knows of a transition or can execute it.
