@@ -1,5 +1,6 @@
 import GTCA.Examples
 import GTCA.NavigationExamples
+import GTCA.Applications.SingleLanePassage
 
 def main : IO Unit := do
   IO.println "GTCA Lean 4 formalisation"
@@ -14,3 +15,5 @@ def main : IO Unit := do
   IO.println "8. Acquired viability cannot be destroyed during escape."
   IO.println "9. Separate survival without reconnection is insufficient."
   IO.println "10. Structural navigability need not be known or executable."
+  IO.println "11. Opposing robot destinations can remain navigably compatible through a passing bay."
+  IO.println "12. The passage route preserves distinct robot occupancy."
