@@ -179,7 +179,8 @@ This roadmap consolidates the outstanding work identified in the thesis, fundame
 
 - [ ] Develop a human-AI case study with longitudinal human decision-capacity measures.
 - [ ] Develop an organisational/institutional case study with explicit agent boundaries and governance.
-- [ ] Develop a robotic or multi-agent case study with non-holonomic and collective-regime transitions.
+- [ ] Develop a full robotic or multi-agent case study with non-holonomic and collective-regime transitions.
+- [x] Establish a finite discrete robotics pilot: two robots with opposing destinations negotiate a single-lane passage using a passing bay. This is a formal domain instantiation only; it does not satisfy the continuous-dynamics, empirical or independent-scrutiny criteria for a completed case study.
 - [ ] Compare which formal constructs transfer and which require domain-specific definitions.
 - [ ] Invite independent mathematical, control-theoretic, collective-dynamics and social-science criticism.
 - [ ] Maintain a public objections and responses register.
