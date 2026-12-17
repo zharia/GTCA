@@ -32,6 +32,8 @@ The system's structural possibilities must not be equated with what an agent kno
 
 These distinctions are retained because collapsing them would make ignorance appear to remove possibilities from the system, or would mistake theoretical possibility for an available choice. They are distinctions within the existing account of possibility and agency, not a licence to multiply theoretical dimensions.
 
+**Structural compatibility is sufficient for compatibility.** A route that exists within the system's actual possibility space may establish compatibility when it satisfies the declared viability and interaction conditions, even if no agent currently knows of it or can execute it. Epistemic and operational access affect whether agents can discover or realise that route; they do not determine whether the structural compatibility exists. GTCA does not need a second, agent-access-qualified category of compatibility.
+
 ## Scope and limits
 
 GTCA is not, by itself, a universal theory of cooperation, conflict resolution, welfare, equity, legitimacy, consensus or safety. These may be relevant to an application, but none is interchangeable with compatibility.
