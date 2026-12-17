@@ -12,6 +12,7 @@ This repository is the cumulative research library for the theory: thesis versio
 - [Core ontology](docs/CORE_ONTOLOGY.md)
 - [Canonical mathematical glossary](docs/GLOSSARY.md)
 - [Mathematical notation register](docs/NOTATION.md)
+- [Malayalam symbol registry](docs/MALAYALAM_SYMBOLS.md)
 - [Agency functional research specification](docs/AGENCY_FUNCTIONAL.md)
 - [GTCA 4.4 revised thesis](GTCA_4.4_Revised_Thesis.md)
 - [Foundational references](REFERENCES.md)
