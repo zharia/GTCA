@@ -6,7 +6,7 @@ This file formalises only the minimal relational skeleton:
   * epistemic access to structural possibilities;
   * operational access to structural possibilities;
   * viable future agency;
-  * compatibility under structural reachability.
+  * endpoint co-viability as a limited baseline test.
 
 It deliberately does not formalise the thesis' differential-geometric
 friction statistic or claim a universal agency functional.
@@ -23,6 +23,23 @@ inductive Reachable {State : Type} (step : State → State → Prop) :
       step middle finish →
       Reachable step start finish
 
+
+/--
+Finite reachability constrained by a state predicate. The initial state and
+every state entered along the path must satisfy the predicate. This is a
+finite-path condition, not an infinite persistence invariant.
+-/
+inductive ReachableWhile {State : Type}
+    (step : State → State → Prop) (admissible : State → Prop) :
+    State → State → Prop where
+  | refl (state : State) :
+      admissible state →
+      ReachableWhile step admissible state state
+  | tail {start middle finish : State} :
+      ReachableWhile step admissible start middle →
+      step middle finish →
+      admissible finish →
+      ReachableWhile step admissible start finish
 
 /--
 A model keeps system-level possibility, agent knowledge, and agent execution
