@@ -202,6 +202,7 @@ theorem isolated_escape_cannot_reach_reunion {finish : Pair}
   | refl => simp at hEq
   | tail hReach hStep =>
       rcases hStep with ⟨hStructural, hNavigation, hPreserved⟩
+      rw [hEq] at hStructural
       exact no_isolated_structural_step_to_reunion _ hStructural
 
 /-- With no joint transitions, every admissible joint path is reflexive. -/
