@@ -5,6 +5,8 @@
 
 This roadmap consolidates the outstanding work identified in the thesis, fundamental theory and research notes. Completion means that a deliverable and its acceptance criteria have been met; it does not imply that GTCA as a whole has been validated.
 
+**Scope constraint:** This programme formalises and tests the existing GTCA 4.4 problem statement; it is not a mandate to expand the theory into every adjacent field. New constructs or domains require a demonstrated need arising from a failure of the current core. Lower-priority application work is optional and must not be mistaken for foundational scope.
+
 ## Guiding principles
 
 1. Formalise before extending.
@@ -13,6 +15,7 @@ This roadmap consolidates the outstanding work identified in the thesis, fundame
 4. Treat counterexamples, negative results and out-of-abstraction cases as first-class deliverables.
 5. Trace every claim to definitions, assumptions, derivations, sources and tests.
 6. Never claim more than the evidence establishes.
+7. Prefer deleting or unifying constructs over adding them; a new distinction must prevent a demonstrable error.
 
 ## Priority 0 — Research substrate and traceability
 
