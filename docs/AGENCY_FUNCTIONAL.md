@@ -1,0 +1,355 @@
+# GTCA — Agency Functional: Requirements and Candidate Formalisation
+
+**Version basis:** GTCA 4.4 — Revised Thesis  
+**Dependencies:** [Core Ontology](CORE_ONTOLOGY.md), [Canonical Mathematical Glossary](GLOSSARY.md), [Notation Register](NOTATION.md)  
+**Status:** Research specification and provisional GTCA proposal. Not a completed definition, theorem or validated measure.
+
+## 1. The problem to be solved
+
+GTCA 4.4 uses a reachable-set measure as a candidate representation of future agency:
+
+\[
+V_B^{(k)}(T)=\mathcal H^k_{i^*g}\bigl(R_B(x,T)\cap N\bigr).
+\]
+
+It also gives, for fixed intrinsic dimension, the conditional local expression:
+
+\[
+D^+V_B(t)\geq-\delta_{\mathrm{agency}}.
+\]
+
+The thesis explicitly warns that reachable-set volume is not automatically agency. Volume can increase while meaningful options deteriorate, or decrease while meaningful agency remains intact. Topology, connectivity, controllability, option quality, robustness, metric evolution and dimension changes may matter.
+
+The unresolved problem is therefore not simply to select a better volume formula. It is to specify what mathematical object represents an agent's meaningful future options, what transformations preserve that object, and what comparisons justify saying that agency has been retained or diminished.
+
+**Central research question:** What properties must an agency functional satisfy to represent future agency rather than merely a geometric property of a reachable set?
+
+## 2. Epistemic boundary
+
+This document separates four levels:
+
+1. **GTCA 4.4 source commitment:** compatibility concerns navigability and sufficient preservation of viable future agency; reachable-set measure is a candidate representation.
+2. **Mathematical requirements:** a valid agency representation must have a well-defined domain, comparison semantics, assumptions and failure conditions.
+3. **Provisional proposal:** represent future agency initially as a structured future-option object, and permit a partially ordered agency profile rather than forcing a universal scalar.
+4. **Open research:** identify the domain-specific equivalence of options, task relevance, robustness semantics, and conditions for scalarisation.
+
+Nothing in this note establishes that the proposed structure is uniquely correct. It is intended to make competing formulations comparable and falsifiable.
+
+## 3. Separate the model objects
+
+A future-agency model should not collapse the following objects into one set or number.
+
+### 3.1 Admissible controls
+
+\[
+\mathcal U_i(x)
+\]
+
+The controls available to agent \(i\) at state \(x\), subject to declared actuator, resource, information and authority constraints.
+
+The cardinality or geometric volume of \(\mathcal U_i(x)\) is not, by itself, an agency measure. Many distinct controls can produce the same outcome; a large control set can also contain options that are unusable, unsafe or irrelevant to the agent's declared purposes.
+
+### 3.2 Reachable states
+
+\[
+R_i(x_0,T)
+\]
+
+The states attainable from initial state \(x_0\) over horizon \(T\), under a fully specified dynamics and quantifier structure.
+
+A concrete definition must declare at least:
+- the dynamics and state space;
+- the admissible policies or controls;
+- whether disturbances are absent, fixed, stochastic, bounded or adversarial;
+- whether the reachability claim is existential, robust or probabilistic;
+- the constraints and mode transitions;
+- the approximation type and error semantics.
+
+The notation alone does not settle these choices.
+
+### 3.3 Viable states and trajectories
+
+A reachable state need not admit a satisfactory continuation. The model must distinguish:
+- states that can be attained;
+- states from which constraints can continue to be met;
+- trajectories that remain admissible over the relevant horizon;
+- trajectories that retain options after the horizon or across a mode transition.
+
+The viability criterion is model-relative. A safe set is not automatically an agency-preserving set.
+
+### 3.4 Meaningful future options
+
+A future option is not necessarily one point in state space. It may be a trajectory class, a policy, a family of continuations, or a distinguishable outcome with a feasible means of attainment.
+
+A model must state when two mathematically different trajectories count as materially different options. Without an equivalence or distinguishability rule, raw set size can count arbitrary parameterisations, redundant controls or negligible perturbations as additional agency.
+
+## 4. Proposed future-option structure
+
+**GTCA PROPOSAL — not yet a canonical definition.**
+
+For agent \(i\), initial condition \(x_0\), horizon \(T\), and a declared model context \(\mathfrak M\), define a future-option structure schematically as:
+
+\[
+\mathfrak O_i(x_0,T\mid\mathfrak M)
+=
+\left(
+\Gamma_i,\,
+\sim_i,\,
+Q_i,\,
+K_i,\,
+W_i,\,
+\mathsf T_i
+\right).
+\]
+
+The components are:
+
+| Component | Intended role | Required specification |
+|---|---|---|
+| \(\Gamma_i\) | Feasible and/or viable future trajectories or policies. | Initial condition, horizon, dynamics, constraints, information and disturbance quantifiers. |
+| \(\sim_i\) | Equivalence relation identifying trajectories that count as the same material option for the declared task. | Task, outcome resolution, tolerance and observer/agent perspective. |
+| \(Q_i\) | Quality or task-relevance ordering over options. | Objective interpretation, partial/total order, uncertainty and non-commensurability. |
+| \(K_i\) | Resource and execution burden associated with options. | Units, budgets, opportunity costs, actuator limits and feasibility. |
+| \(W_i\) | Robustness of options to disturbances, uncertainty and model error. | Perturbation class, probability/bounds and required guarantee. |
+| \(\mathsf T_i\) | Structural relations among options, such as adjacency, transition, connectivity or substitutability. | Topology/graph/metric and its empirical or mathematical justification. |
+
+This tuple is a schema for information that may matter, not a claim that every application requires exactly six components. Some components may be represented by relations or constraints rather than numeric functions.
+
+The quotient \(\Gamma_i/{\sim_i}\) gives a candidate collection of materially distinguishable options. It is not automatically finite, measurable or well-behaved. Those properties must be established for the application.
+
+### 4.1 Nominal and robust options
+
+Do not mix nominal reachability and robust viability.
+
+A nominal option may exist for one model trajectory or disturbance realisation. A robust option must satisfy a declared condition over a disturbance set or uncertainty class. A probabilistic option instead carries a probability or confidence statement.
+
+These are different epistemic and mathematical objects. A robust option count, nominal reachable volume and probability of successful execution must not be substituted for one another.
+
+### 4.2 Agent-relative and observer-relative distinctions
+
+An observer may distinguish two trajectories that the agent cannot meaningfully choose between, or may fail to observe distinctions material to the agent. The equivalence relation \(\sim_i\) must therefore state whose distinctions matter and for what question.
+
+The ontology does not yet decide whether GTCA's canonical option equivalence should be agent-relative, task-relative, observer-relative or a combination. This remains open.
+
+## 5. Agency representation: scalar or structured profile?
+
+**GTCA PROPOSAL:** begin with a structured agency profile and treat a scalar as a derived projection requiring justification.
+
+Let \(\mathbb A_i\) be a declared space of agency profiles with a comparison relation \(\preceq_i\). Then:
+
+\[
+\mathcal A_i:
+\mathfrak O_i(x_0,T\mid\mathfrak M)
+\longrightarrow
+\mathbb A_i.
+\]
+
+The relation \(\preceq_i\) means “no greater than” under the declared agency criteria. It need not be a total order. Two future-option structures may be incomparable: one may offer more options but lower robustness, while another offers fewer options with better quality or controllability.
+
+A scalar score can be introduced only through an explicit map:
+
+\[
+a_i=\varphi_i\!\left(\mathcal A_i(\mathfrak O_i)\right),
+\]
+
+where \(\varphi_i\) states the aggregation rule, weights, normalization, authority and sensitivity. A scalarisation is therefore an additional modelling/governance choice, not an automatic consequence of geometry.
+
+### 5.1 Candidate profile dimensions
+
+The following are candidate dimensions for investigation, not a fixed mandatory vector:
+
+- **Feasibility:** existence of at least one admissible continuation.
+- **Distinguishability/diversity:** materially distinct future options after quotienting redundant representations.
+- **Connectivity:** ability to move between options or regions without violating constraints.
+- **Task relevance/quality:** whether options support declared purposes, without presuming all purposes are commensurable.
+- **Controllability/executability:** whether options can be realised with available control authority and resources.
+- **Robustness:** persistence of options under declared disturbances and model uncertainty.
+- **Temporal persistence:** whether options remain available over the required horizon and after transitions.
+- **Information dependence:** whether the agent has sufficient information to identify and select the option.
+
+No component should be included merely because it is easy to measure. Its relationship to the declared concept of agency must be argued.
+
+## 6. Candidate properties and acceptance tests
+
+A proposed agency representation should be evaluated against the following requirements. These are research criteria; whether each is universal, conditional or domain-specific remains to be established.
+
+| ID | Candidate requirement | Meaning | Test or qualification |
+|---|---|---|---|
+| AF-1 | Well-posedness | The input object, output type and comparison semantics are defined. | State domains, codomains, measurability, finiteness and assumptions. |
+| AF-2 | Admissibility fidelity | Only options feasible under the declared dynamics, controls and constraints count as available options. | Construct examples with infeasible nominal paths and verify exclusion. |
+| AF-3 | Inclusion monotonicity | Under an unchanged model and unchanged option semantics, adding feasible options should not reduce the represented agency. | If \(\mathfrak O_0\) is embedded in \(\mathfrak O_1\) without degrading existing options, test \(\mathcal A(\mathfrak O_0)\preceq\mathcal A(\mathfrak O_1)\). |
+| AF-4 | Dominance sensitivity | A profile should be able to register improvements in quality, cost or robustness when feasibility and other relevant properties are held appropriately fixed. | Compare option structures under controlled pointwise dominance. |
+| AF-5 | Representation invariance | A mere relabelling or structure-preserving coordinate change should not change the agency assessment. | Define the class of admissible isomorphisms; do not assume invariance under substantive metric changes. |
+| AF-6 | Task validity | The representation must track options material to the declared agent/task, not arbitrary state-space volume. | Compare against task-specific outcome and execution criteria. |
+| AF-7 | Robustness semantics | Nominal, robust and probabilistic options must remain distinguishable. | Perturb disturbances, model error and information assumptions. |
+| AF-8 | Temporal validity | Horizon changes and continuation after the horizon must be represented explicitly. | Test delayed collapse and post-horizon viability; do not assume horizon monotonicity without an extension relation. |
+| AF-9 | Structural sensitivity | The representation should not silently erase topology, connectivity or meaningful option equivalence. | Compare connected/disconnected and redundant/non-redundant option structures. |
+| AF-10 | Dimension validity | The representation must remain interpretable when intrinsic dimension changes. | Test stratified spaces and mode transitions; do not compare incompatible raw Hausdorff measures without a mapping. |
+| AF-11 | Compositional qualification | Group agency must not be inferred by summing individual measures without a composition theorem. | Construct coupled systems with shared constraints and higher-order interactions. |
+| AF-12 | Epistemic traceability | The result must expose uncertainty, approximation and observability limitations. | Propagate estimator and reachable-set approximation errors into the profile. |
+| AF-13 | Governance transparency | Normative weights and thresholds must be explicit and attributable. | Record authority, provenance, sensitivity and disagreement over parameter values. |
+
+### 6.1 Inclusion monotonicity is conditional
+
+AF-3 is not a claim that every larger set is always better in every conceivable interpretation. It is a controlled test: if the same agent, model, task, horizon, constraints and option semantics are retained, and the new structure merely adds feasible options without degrading existing ones, the agency representation should not report a loss.
+
+If the new options alter risk, impose obligations, consume shared resources or remove existing choices, this is not pure set inclusion and must be modelled as a substantive change.
+
+### 6.2 Invariance is not metric indifference
+
+Representation invariance concerns a change of coordinates or labels that preserves the full declared structure. It does not mean that changing the metric \(g\), task weights, costs or disturbance model must leave the result unchanged. Those may be substantive model changes and require sensitivity analysis.
+
+## 7. Why reachable-set volume is insufficient on its own
+
+The thesis's candidate measure is useful because it can quantify geometric extent under a declared metric and fixed intrinsic dimension. It is insufficient as a universal agency functional for the following reasons.
+
+| Failure mode | Construction to test | What volume misses |
+|---|---|---|
+| Topological fracture | Two reachable regions with equal measure, one connected and one split into isolated components. | Whether options can be traversed or substituted. |
+| Option redundancy | Many controls map to the same material outcome. | Duplicate parameterisations can inflate apparent option count/volume. |
+| Quality collapse | A large set of reachable states remains, but all useful/task-relevant outcomes disappear. | Volume does not encode option quality or purpose. |
+| Execution burden | A region remains geometrically large but requires unavailable resources or prohibitive control effort. | Geometric existence is not practical executability. |
+| Robustness collapse | Nominal reachable volume is unchanged while tiny disturbances destroy most trajectories. | Nominal extent does not encode resilience. |
+| Information loss | Options exist physically but the agent cannot identify or select them with available information. | Reachability is not informed choice. |
+| Metric manipulation | The metric changes and rescales volume while the underlying feasible trajectories remain the same. | Measured volume can change through the measuring structure. |
+| Dimension transition | The reachable set moves between strata of different intrinsic dimension. | Raw Hausdorff measures of different dimensions are not directly interchangeable. |
+| Delayed collapse | Short-horizon volume remains high while viable continuations disappear later. | A single horizon can conceal future loss. |
+| Collective coupling | Individual reachable regions look large in isolation but shared constraints make joint options infeasible. | Independent volumes do not encode coupled feasibility. |
+
+These are counterexample programmes. Each should be instantiated mathematically before it is used to reject a particular candidate measure.
+
+## 8. The Dini-inequality issue requires explicit resolution
+
+The thesis writes:
+
+\[
+D^+V_B(t)\geq-\delta_{\mathrm{agency}}.
+\]
+
+Before treating this as an agency-preservation guarantee, the notation \(D^+\) and the regularity assumptions must be fixed.
+
+A common convention defines the upper right Dini derivative by:
+
+\[
+D^+V(t)=
+\limsup_{h\downarrow0}
+\frac{V(t+h)-V(t)}{h}.
+\]
+
+A lower bound on this upper derivative is not, by itself, the usual comparison statement that every finite-horizon decrement is bounded below. A limsup records the largest limiting forward slope, not the smallest one. The thesis must state the intended derivative convention and prove the implication it needs; otherwise the local inequality risks being weaker than its verbal interpretation.
+
+A more direct candidate preservation condition is the finite-horizon inequality:
+
+\[
+V(t_2)\geq V(t_1)-\delta_{\mathrm{agency}}(t_2-t_1),
+\qquad t_2\geq t_1,
+\]
+
+for the interval and regime over which the condition is claimed.
+
+Alternatively, if \(V\) is absolutely continuous and:
+
+\[
+\dot V(t)\geq-\delta_{\mathrm{agency}}
+\quad\text{for almost every }t,
+\]
+
+then integration yields the corresponding finite-horizon lower bound. This statement still requires:
+- a fixed and meaningful agency measure over the interval;
+- finite values and the stated absolute-continuity assumption;
+- fixed intrinsic dimension, or a valid cross-dimension mapping;
+- separation of metric-induced change from capability change;
+- separate treatment of hybrid jumps;
+- a justified interpretation of \(\delta_{\mathrm{agency}}\).
+
+A lower right Dini derivative may be another route, but its notation and comparison theorem must be stated explicitly. This note does not silently amend the thesis's \(D^+\) expression. It identifies a proof obligation for the next revision.
+
+## 9. Metric, dimension and hybrid qualifications
+
+### 9.1 Metric dependence
+
+If the agency candidate is a metric measure, the metric is part of the measurement definition. When \(g=g(x,h,t)\), measured volume can change because the metric changes. Any preservation claim must separate:
+- change in the underlying feasible option structure;
+- change in the metric used to measure it;
+- change in the map or embedding used to induce the metric;
+- change in estimation or approximation.
+
+A metric-independent agency functional is not assumed possible or desirable. The relevant question is whether the metric is justified for the declared domain and whether the result is robust to defensible alternatives.
+
+### 9.2 Dimension changes
+
+The expression \(V_B^{(k)}\) is conditional on fixed intrinsic dimension \(k\). If a reachable set moves between strata of dimensions \(k\) and \(m\), the raw measures \(\mathcal H^k\) and \(\mathcal H^m\) do not automatically form a comparable time series.
+
+Candidate approaches include:
+- a stratified measure with declared cross-stratum weights;
+- a task-specific capacity or option profile;
+- a normalized measure with an explicit reference scale;
+- a structure-preserving mapping between modes/strata.
+
+Each introduces choices that require mathematical and governance justification. No choice is selected here.
+
+### 9.3 Hybrid transitions
+
+For a reset \(x^+=\phi(x,u_d)\), the agency representation needs a cross-mode mapping or an explicit statement that the pre- and post-reset profiles are incomparable. A discrete jump must not be hidden inside a continuous derivative condition.
+
+## 10. Composition and collective agency
+
+Individual agency profiles do not automatically compose into a collective profile.
+
+Shared resources, coupling constraints, higher-order interactions, bargaining, information asymmetry and collective modes can make the jointly feasible set differ radically from the product of individual feasible sets.
+
+A collective or macro-agent assessment therefore needs:
+1. an explicit internal system model or retained constraints;
+2. a declared external question and abstraction map;
+3. a joint feasibility/viability construction;
+4. safeguards for individual safety, heterogeneity and material dissent;
+5. residual tests showing when the abstraction ceases to be valid.
+
+A mean-field or aggregate measure is not an individual guarantee. Pairwise compatibility is not a group compatibility theorem.
+
+## 11. Proposed research sequence
+
+1. **Resolve the object:** define the domain of feasible/viable trajectories and the control/disturbance quantifiers.
+2. **Resolve option identity:** specify when two trajectories are materially distinct for a declared task.
+3. **Build counterexamples:** construct the volume failure modes in Section 7 with explicit state spaces and dynamics.
+4. **Compare candidate profiles:** volume, topology/connectivity, task-weighted options, controllability, robust reachable subsets and execution cost.
+5. **Specify ordering:** determine when two agency profiles are comparable and when they must remain incomparable.
+6. **Resolve temporal semantics:** prove a valid preservation bound and settle the Dini-derivative convention.
+7. **Test composition:** compare individual and joint/collective option structures.
+8. **Select a domain:** operationalise the profile in one application before claiming generality.
+9. **Falsify:** define matched baselines, negative controls and explicit refutation conditions.
+
+## 12. Open decisions
+
+The following decisions must not be made by notation alone:
+
+- What counts as a materially distinct future option?
+- Is agency evaluated relative to the agent's own purposes, an externally declared task, or both?
+- Which aspects of option quality are intrinsic to agency and which belong to separate welfare or normative evaluations?
+- What disturbance quantifier defines robust future agency?
+- Which information must be available to the agent for an option to count as available?
+- Is the canonical agency representation a scalar, vector, partially ordered profile, set-valued object or a family of domain-specific functionals?
+- Which transformations should leave agency invariant?
+- How should option structures compose across agents and macro-agents?
+- What exact regularity and derivative convention makes the agency-preservation inequality valid?
+- Who sets \(\delta_{\mathrm{agency}}\), and how is disagreement over it represented?
+
+## 13. Acceptance criteria for a formal agency functional
+
+A future definition is ready to be treated as a formal GTCA construct only when it includes:
+
+- a precise mathematical input object and output type;
+- a declared notion of materially distinct options;
+- explicit state, dynamics, control, disturbance and constraint assumptions;
+- domain/codomain, units and temporal scope;
+- comparison and monotonicity semantics;
+- invariance and sensitivity statements;
+- treatment of quality, robustness, information and execution burden;
+- dimension-change and hybrid-transition semantics;
+- collective composition limits;
+- uncertainty and approximation propagation;
+- counterexamples and failure modes;
+- a valid agency-preservation theorem or a clearly bounded empirical hypothesis;
+- explicit epistemic status and version provenance.
+
+Until then, \(\mathcal A_i\) remains a candidate notation in the ontology, not a completed universal agency functional.
