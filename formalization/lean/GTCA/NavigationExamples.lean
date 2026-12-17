@@ -89,4 +89,23 @@ theorem separate_survival_without_reconnection_is_not_compatibility :
         isolatedViability noCooperation ada bert (origin, origin) := by
   simp [navigablyCompatible, noCooperation]
 
+
+/--
+The reunion route is structurally present even though Bert neither knows
+about nor can execute that reconnection transition. This is a countermodel
+to the implication from structural navigability to agent-relative access.
+-/
+def knowsReconnection : Agent → Pair → Pair → Prop := fun _ _ _ => False
+
+def canExecuteReconnection : Agent → Pair → Pair → Prop := fun _ _ _ => False
+
+theorem structural_navigability_does_not_imply_access :
+    navigablyCompatible individualStep jointStep viable
+        cooperationPossible ada bert (origin, origin) ∧
+      ¬ knowsReconnection bert (adaEscape, bertEscape) (reunion, reunion) ∧
+      ¬ canExecuteReconnection bert (adaEscape, bertEscape) (reunion, reunion) := by
+  exact ⟨separate_escape_can_preserve_future_cooperation,
+    by simp [knowsReconnection],
+    by simp [canExecuteReconnection]⟩
+
 end GTCA.NavigationExamples
