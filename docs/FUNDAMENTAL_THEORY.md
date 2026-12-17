@@ -51,6 +51,10 @@ A GTCA claim should answer four questions:
 
 If a proposed construct does not improve the precision, explanatory power or predictive utility of these answers, it does not belong in the core theory.
 
+## Formalisation
+
+The [Lean 4 application](../formalization/lean/README.md) provides a small machine-checked semantic kernel and counterexamples for the core compatibility claim. It is a formal test surface, not a proof of the empirical adequacy or universal validity of GTCA.
+
 ## Relationship to the supporting documents
 
 - [GTCA 4.4 — Revised Thesis](../GTCA_4.4_Revised_Thesis.md): versioned mathematical formulation and source claims.
