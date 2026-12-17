@@ -17,15 +17,16 @@ This roadmap consolidates the outstanding work identified in the thesis, fundame
 ## Priority 0 — Research substrate and traceability
 
 - [x] Establish the initial core ontology and typed conceptual vocabulary ([CORE_ONTOLOGY.md](docs/CORE_ONTOLOGY.md)).
-- [ ] Create a mathematical glossary and notation register.
-- [ ] Record symbols, domains, units, sign conventions, regularity assumptions and version provenance.
+- [x] Create a mathematical glossary ([GLOSSARY.md](docs/GLOSSARY.md)).
+- [x] Create a notation register recording symbol meanings, indicated types, conventions, collisions and unresolved semantics ([NOTATION.md](docs/NOTATION.md)).
+- [ ] Resolve the open symbol definitions, domains, units, sign conventions and regularity assumptions identified by the registers; retain explicit open status where authorial or empirical decisions are required.
 - [ ] Create a claim register mapping each substantive thesis claim to epistemic status, assumptions and supporting source or derivation.
 - [ ] Add source-intake, derivation and experiment templates.
 - [ ] Create a changelog and preserve substantive thesis revisions.
 - [ ] Verify bibliographic metadata, DOI links and publisher/preprint distinctions in the initial bibliography.
 
-**Deliverables:** GLOSSARY.md, NOTATION.md, CLAIMS_REGISTER.md, templates and changelog.  
-**Exit criteria:** Core terms and symbols are unambiguous; major propositions have traceable status and provenance.
+**Deliverables:** [GLOSSARY.md](docs/GLOSSARY.md), [NOTATION.md](docs/NOTATION.md), CLAIMS_REGISTER.md, templates and changelog.  
+**Exit criteria:** Canonical meanings and current notation are indexed; ambiguities and unresolved definitions are explicitly recorded; major propositions have traceable status and provenance.
 
 ## Priority 1 — Formalise the agency functional
 
