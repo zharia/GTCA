@@ -211,7 +211,7 @@ Neither expression by itself defines a universal agency measure or a universally
 | \(\varepsilon_{\mathrm{proj}}\) | Projection residual/tolerance. | Approximation parameter. | Requires adversarial low-variance-mode testing. |
 | \(\delta_{\mathrm{agency}}\) | Allowed agency loss. | Tolerance/parameter. | Same parameter as in the Dini inequality. |
 | \(H1\)–\(H6\) | Six falsifiable GTCA hypotheses. | Claim identifiers. | Each has an explicit refutation criterion in the thesis; they are not results. |
-| \(Q P\) | Quadratic-program solver class (QP). | Optimisation method. | The thesis warns normalised directional constraints may be non-convex; QP use requires qualification. |
+| \(QP\) | Quadratic-program solver class. | Optimisation method. | The thesis warns normalised directional constraints may be non-convex; QP use requires qualification. |
 | Level-\(k\) | Bounded-depth strategic reasoning approximation. | Modelling/algorithmic convention. | Thesis requires contraction or bounded modelling-error evidence when adaptation timescales are comparable. |
 
 ## 9. Explicit symbol collisions and unresolved notation
