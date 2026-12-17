@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-const root = import.meta.env.BASE_URL;
+const root = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 ---
 <BaseLayout title="AI, Robotics & Autonomous Agents" description="Applying GTCA to human–AI interaction, autonomous robots, shared resources and multi-agent coordination." active="applications">
 <section class="page-hero"><div class="container"><div class="eyebrow">Applications / Artificial & autonomous agents</div><h1>Autonomy needs<br /><em>room to manoeuvre.</em></h1><p>As software and machines act with increasing independence, their local success can reshape the options available to people and other agents. GTCA makes those consequences part of the analysis.</p></div></section>
