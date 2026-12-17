@@ -63,13 +63,16 @@ theorem divergent_objectives_can_be_compatible :
 /-- A structurally possible future can remain unknown to an agent. -/
 theorem structural_possibility_can_be_unknown :
     structurallyPossible divergentButCompatible origin adaGoal ∧
-    ¬ epistemicallyAccessible divergentButCompatible ada origin adaGoal := by
+    ¬ epistemicallyAccessible divergentButCompatible ada origin adaGoal ∧
+    ¬ operationallyAccessible divergentButCompatible ada origin adaGoal := by
   constructor
   · exact Reachable.tail (start := origin) (middle := shared) (finish := adaGoal)
       (Reachable.tail (start := origin) (middle := origin) (finish := shared)
         (Reachable.refl origin) (by simp [divergentButCompatible]))
       (by simp [divergentButCompatible])
+  constructor
   · simp [epistemicallyAccessible, divergentButCompatible]
+  · simp [operationallyAccessible, divergentButCompatible]
 
 /--
 Aligned objectives do not guarantee compatibility: the only joint future is
