@@ -1,7 +1,8 @@
 /-
-A deliberately small navigation criterion layered over the minimal core.
-It distinguishes escaping a destructive configuration from retaining a
-reachable route to renewed cooperation.
+The minimal structural navigation criterion used for the GTCA trap-avoidance
+interpretation: agents may escape jointly or separately, retain individual
+viability, and preserve a structurally reachable route to possible future
+cooperation. No knowledge, execution, or persistence condition is imposed.
 -/
 
 import GTCA.Model
@@ -31,12 +32,24 @@ def navigationStep {Agent State : Type}
     jointStep start finish ∨ separateStep individualStep a b start finish
 
 /--
-A witness-based navigation criterion:
-1. reach a pair of locally viable states using joint and/or separate moves;
-2. retain a joint route from that pair to a state where cooperation is possible.
+Structural compatibility under the minimal escape-and-reconnection reading.
 
-This is an experimental test criterion, not a replacement for the canonical
-GTCA definition. The domain model supplies viability and cooperation semantics.
+There must be:
+1. a finite route from the current pair to individually viable escaped states,
+   using joint and/or separate transitions;
+2. a finite joint route from those states to a state where cooperation is
+   structurally possible;
+3. individual viability at the start and every state along that future joint
+   route.
+
+The escape route itself need not be viable at every intermediate state: it may
+begin in the very trap from which the agents are escaping. The subsequent
+reconnection route must not pass through a state that destroys either agent's
+declared viability.
+
+cooperationPossible denotes structural potential, not actual cooperation.
+This criterion is finite-horizon and does not assert persistence, awareness,
+or operational access.
 -/
 def navigablyCompatible {Agent State : Type}
     (individualStep : Agent → State → State → Prop)
@@ -48,7 +61,9 @@ def navigablyCompatible {Agent State : Type}
     Reachable (navigationStep individualStep jointStep a b) current escaped ∧
     viable a escaped.1 ∧
     viable b escaped.2 ∧
-    Reachable jointStep escaped reunion ∧
+    ReachableWhile jointStep
+      (fun state => viable a state.1 ∧ viable b state.2)
+      escaped reunion ∧
     cooperationPossible reunion
 
 end GTCA.Navigation
