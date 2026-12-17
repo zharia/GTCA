@@ -25,6 +25,9 @@ The project uses Lean core only; Mathlib is not required.
 - soundness conditions requiring knowledge and execution claims to refer only
   to structurally possible transitions;
 - objective alignment and objective divergence;
+- a constraint that every joint transition is also a structurally possible
+  transition, with a checked theorem lifting joint reachability to structural
+  reachability;
 - a deliberately minimal compatibility predicate: a jointly reachable future
   state at which both agents retain their declared viability.
 
