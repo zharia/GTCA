@@ -56,7 +56,6 @@ definition.
 1. divergent objectives can be compatible;
 2. aligned objectives can be incompatible;
 3. a structural possibility can remain unknown and inoperable for an agent;
-4. local existential compatibility does not guarantee persistent viability.
 
 `GTCA/NavigationExamples.lean` proves:
 
@@ -68,7 +67,9 @@ definition.
    execute that reconnection transition.
 
 These are proofs about explicitly instantiated models, not empirical claims
-about real agents.
+about real agents. The core examples test structural compatibility, objective
+(non-)alignment, and the distinction between structural possibility and
+agent-relative access; they do not introduce a persistence requirement.
 
 ## Deliberate limits
 
