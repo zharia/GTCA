@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-const root = import.meta.env.BASE_URL;
+const root = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 ---
 <BaseLayout title="The Theory" description="An accessible introduction to the Geometric Theory of Compatible Agency." active="theory">
 <section class="page-hero"><div class="container"><div class="eyebrow">The idea / the framework</div><h1>Difference is inevitable.<br /><em>Incompatibility is not.</em></h1><p>GTCA asks whether distinct agents can act within a shared system while preserving sufficient viable future agency for their interaction to remain compatible.</p></div></section>
