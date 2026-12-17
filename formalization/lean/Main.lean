@@ -17,3 +17,4 @@ def main : IO Unit := do
   IO.println "10. Structural navigability need not be known or executable."
   IO.println "11. Opposing robot destinations can remain navigably compatible through a passing bay."
   IO.println "12. The passage route preserves distinct robot occupancy."
+  IO.println "13. Every declared viable route position can still reach its own objective region."
