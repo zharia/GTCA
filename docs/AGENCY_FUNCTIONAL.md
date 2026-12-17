@@ -353,3 +353,165 @@ A future definition is ready to be treated as a formal GTCA construct only when 
 - explicit epistemic status and version provenance.
 
 Until then, \(\mathcal A_i\) remains a candidate notation in the ontology, not a completed universal agency functional.
+
+
+## 14. Candidate operational skeleton: policies before volumes
+
+The current future-option schema needs an operational construction that distinguishes a feasible choice from a state that happens to be reachable. The following is a **candidate formalisation**, not yet a canonical GTCA definition.
+
+### 14.1 Declared system model
+
+For agent \(i\), use a model record:
+
+\[
+\mathfrak M_i=
+(X_i,U_i,W_i,F_i,K_i,\mathcal I_i,Y_i,H_i).
+\]
+
+Here:
+
+- \(X_i\): state space;
+- \(U_i\): admissible control values;
+- \(W_i\): declared disturbance/uncertainty paths;
+- \(F_i\): dynamics or solution relation;
+- \(K_i(t)\subseteq X_i\): state constraints over the horizon;
+- \(\mathcal I_i\): information available to the policy;
+- \(Y_i\): task-outcome space;
+- \(H_i\): declared map from a system trajectory to task outcomes.
+
+The record must also state the initial condition \(z_0\), horizon \(T\), terminal/continuation condition, and the model's time structure (continuous, discrete or hybrid). The tuple is a checklist of typed ingredients; it does not presume that every application has a smooth vector field.
+
+Let \(\Pi_i(\mathfrak M_i)\) be the set of admissible policies. Policies must respect \(\mathcal I_i\); in particular, they cannot depend on future disturbance information unavailable at decision time. For a policy \(\pi\) and disturbance path \(w\), let:
+
+\[
+\operatorname{Sol}_i(z_0,\pi,w)
+\]
+
+denote the set of trajectories admitted by the declared dynamics. This is a set rather than a single trajectory so that non-uniqueness is not silently excluded.
+
+### 14.2 Robust feasibility
+
+A policy is robustly feasible over \([0,T]\) only relative to a declared disturbance class and constraint set. A candidate definition is:
+
+\[
+\Pi_i^{\mathrm{rob}}(z_0,T)=
+\left\{
+\pi\in\Pi_i:
+\begin{array}{l}
+\forall w\in W_i,\;
+\forall x\in\operatorname{Sol}_i(z_0,\pi,w),\\
+x(t)\in K_i(t)\quad\forall t\in[0,T],\\
+x(T)\in K_i^{\mathrm{term}}
+\end{array}
+\right\}.
+\]
+
+\(K_i^{\mathrm{term}}\) is an optional declared terminal/continuation set. If no terminal condition is intended, that absence must be explicit; it must not be mistaken for guaranteed viability after \(T\).
+
+This is a robust, universal-disturbance definition. It is not interchangeable with:
+- nominal feasibility for one disturbance realisation;
+- probabilistic feasibility under a specified probability law;
+- existential reachability of a state;
+- viability for an indefinite or different horizon.
+
+Each of those requires its own quantifiers and status label.
+
+### 14.3 Materially distinct options
+
+Counting policies directly overcounts options whenever different policies produce the same task-relevant consequences. Conversely, state-space distance alone may merge or split options for reasons unrelated to the task.
+
+A candidate construction therefore requires a declared partition \(\mathcal P_i\) of the outcome space \(Y_i\). Its cells encode the resolution at which outcomes count as materially distinct for the declared question. The partition is a modelling choice and must have provenance.
+
+For each policy and disturbance, define its attainable outcome set:
+
+\[
+Y_i(\pi,w)=
+\left\{
+H_i(x):x\in\operatorname{Sol}_i(z_0,\pi,w)
+\right\}.
+\]
+
+Let the partition signature be:
+
+\[
+L_i(\pi,w)=
+\left\{
+P\in\mathcal P_i:
+P\cap Y_i(\pi,w)\ne\varnothing
+\right\}.
+\]
+
+Then define:
+
+\[
+\pi\sim_i\pi'
+\quad\Longleftrightarrow\quad
+L_i(\pi,w)=L_i(\pi',w)
+\quad\forall w\in W_i.
+\]
+
+Equality of these signatures makes \(\sim_i\) an equivalence relation on the declared policy set. The resulting candidate robust option space is:
+
+\[
+\mathfrak O_i^{\mathrm{rob}}(z_0,T\mid\mathfrak M_i)
+=
+\Pi_i^{\mathrm{rob}}(z_0,T)/\sim_i.
+\]
+
+This construction is deliberately task-relative: changing \(H_i\), \(\mathcal P_i\), \(W_i\), the information structure or the horizon can change the option space. It does not establish that the agent itself recognises, prefers or can practically select every represented class.
+
+### 14.4 What this construction does and does not establish
+
+It establishes a candidate way to:
+- exclude policies that violate declared constraints under the chosen robust quantifiers;
+- avoid counting policies as distinct solely because their internal parameterisations differ;
+- make task resolution explicit rather than hiding it inside a metric;
+- expose where disturbance, information and terminal-continuation assumptions enter.
+
+It does **not** yet establish:
+- a universal definition of agency;
+- that robust feasibility is sufficient for agency;
+- that all task-relevant outcomes are agent-relevant options;
+- that the quotient is finite, compact, measurable or computationally enumerable;
+- that two agents' option spaces are directly comparable;
+- that the chosen outcome partition is normatively legitimate;
+- that the model's policy set corresponds to choices the agent can actually understand or execute.
+
+The next formal task is to test this construction against the counterexamples in Sections 6–7 and determine whether the policy quotient should be retained, refined or rejected.
+
+## 15. Preservation claims: scalar and profile forms must not be conflated
+
+The thesis's \(V_B^{(k)}\) is a candidate geometric measure. It is not yet the structured agency profile \(\mathcal A_i\). Therefore a bound on \(V_B^{(k)}\) is, at most, a bound on that declared scalar proxy under its assumptions.
+
+For a scalar agency proxy \(a_i(t)\), a direct finite-interval preservation requirement can be stated as:
+
+\[
+a_i(t_2)\geq a_i(t_1)
+-\delta_i(t_2-t_1),
+\qquad t_2\geq t_1.
+\]
+
+This is a definition of the bound being claimed, not a theorem that follows from the current thesis inequality. Its use requires a fixed scalar meaning, units, horizon, regime and parameter authority. If the scalar is obtained from a profile by \(a_i=\varphi_i(\mathcal A_i)\), the scalarisation \(\varphi_i\) and its information loss must be disclosed.
+
+For a structured profile, a corresponding preservation statement cannot be written merely by replacing \(a_i\) with \(\mathcal A_i\). It requires:
+1. a partial order on profiles;
+2. a defined degradation or tolerance operation on that ordered space;
+3. a comparison rule across time and, where relevant, across modes;
+4. explicit treatment of incomparable profiles.
+
+Until those objects exist, the thesis's scalar derivative inequality must not be presented as a theorem about the full agency profile.
+
+## 16. Decisions required before canonicalisation
+
+The operational skeleton above leaves the following decisions open:
+
+1. **Policy or outcome ontology:** Are future options fundamentally policies, outcome classes, controllable trajectory classes, or a structured combination?
+2. **Agent-relative distinction:** Which outcome distinctions must be available to the agent, rather than merely observable to an external modeller?
+3. **Partition construction:** Who specifies \(\mathcal P_i\), at what resolution, and how is sensitivity to that partition tested?
+4. **Robustness level:** Is universal disturbance robustness the default, or one profile dimension alongside nominal and probabilistic alternatives?
+5. **Continuation:** What terminal condition is required to prevent a horizon boundary from disguising delayed collapse?
+6. **Information and execution:** What evidence establishes that a represented policy is knowable, selectable and executable by the agent?
+7. **Comparison:** Which profile dimensions admit partial ordering, and which remain incommensurable?
+8. **Composition:** Under what conditions can individual option structures be coupled without assuming product structure?
+
+These are substantive mathematical and modelling choices. They must not be settled by the Malayalam symbol assignments or by notation convenience.
