@@ -37,3 +37,4 @@ jobs:
           lake update
           lake build
           lake exe gtca
+
