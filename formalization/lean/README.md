@@ -45,6 +45,9 @@ knowledge and execution claims to be grounded in structural possibility.
    viability predicates.
 3. **Structural possibility can be inaccessible.** A future is reachable in the
    system model while the agent neither knows of it nor can execute it.
+4. **Local compatibility need not be persistent.** Both agents remain viable at
+   a jointly reachable intermediate state, but every next joint transition leads
+   to a state where neither remains viable.
 
 These are counterexamples to invalid implications, not proofs that every
 divergent pair is compatible or every aligned pair is incompatible.
@@ -61,8 +64,13 @@ In particular, it does not yet formalise:
 - normative authority for selecting model boundaries, objectives or viability.
 
 The compatibility predicate is intentionally a minimal formal test surface.
-Its adequacy must be challenged against the thesis and counterexamples before
-it is promoted as the canonical GTCA criterion. Do not infer a theorem about
+Its adequacy is challenged by the fourth example: the existential witness
+permits immediate subsequent loss of viability. It therefore cannot, by itself,
+represent persistent compatibility or guarantee preservation of future agency.
+Any stronger criterion must be derived from the existing GTCA 4.4 commitment to
+viable future agency, with its temporal horizon and quantification made explicit,
+not introduced as an unrelated theoretical dimension. The current predicate is
+not promoted as the canonical GTCA criterion. Do not infer a theorem about
 real agents from a theorem about an instantiated model.
 
 ## Design rule
