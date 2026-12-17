@@ -113,6 +113,14 @@ Living research notebook for GTCA 4.4. Preserve failed ideas and counterexamples
 - Linked both registers from the README and Fundamental Theory; updated Priority 0 in the roadmap.
 - No equation was changed, no theorem was added, and no empirical validation is claimed.
 
+### 2026-12-18 — Agency functional research specification
+- Added `docs/AGENCY_FUNCTIONAL.md` to separate admissible controls, reachable states, viable trajectories and materially distinguishable future options.
+- Proposed a structured future-option object and partially ordered agency profile as research scaffolds; neither is promoted to the canonical GTCA definition.
+- Specified candidate acceptance properties and counterexample programmes for reachable-set volume.
+- Flagged the upper-Dini-derivative convention in the thesis's local agency inequality as a proof obligation: a lower bound on a limsup derivative is not automatically the required finite-horizon lower bound. Recorded an integrated inequality and an absolutely-continuous derivative condition as alternatives requiring explicit assumptions.
+- Preserved open decisions around option identity, task relevance, robustness, information, scalarisation, composition and governance.
+- No final agency functional, theorem or empirical validation is claimed.
+
 ## Next work
 
 The next substantive task is the agency functional. Begin with a property specification independent of any preferred scalar measure: domain, non-negativity, invariance/covariance, monotonicity conditions, continuity or semicontinuity, compositional behaviour, robustness and sensitivity to constraints. Compare reachable volume with topology/connectivity, controllability, task-relevant option quality and robust reachable subsets. Then test counterexamples and determine exactly when the local upper-Dini inequality is meaningful. Do not resolve the open `N` or `i` notation by guesswork; those require an explicit mathematical choice.
