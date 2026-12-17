@@ -43,8 +43,8 @@ const groups = [
 <nav class="main-nav" id="primary-navigation" aria-label="Main navigation">
 <a class="nav-home" href={root}>Home</a>
 {groups.map((group, i) => <div class:list={['nav-group', { 'is-active': active === (i === 0 ? 'theory' : i === 1 ? 'applications' : 'research') }]} data-nav-group>
-<button class="nav-trigger" type="button" aria-expanded="false" aria-haspopup="true">{group.label}<span class="chevron" aria-hidden="true">⌄</span></button>
-<div class="mega-menu"><div class="mega-intro"><span class="mega-index">0{i + 1} / GTCA</span><h2>{group.label}</h2><p>{group.intro}</p></div><div class="mega-links">{group.links.map(([label, path, copy]) => <a class="mega-link" href={root + path}><span class="mega-link-title">{label}<span aria-hidden="true">↗</span></span><span class="mega-link-copy">{copy}</span></a>)}</div></div>
+<button class="nav-trigger" type="button" aria-expanded="false" aria-controls={"nav-panel-" + i}>{group.label}<span class="chevron" aria-hidden="true">⌄</span></button>
+<div class="mega-menu" id={"nav-panel-" + i}><div class="mega-intro"><span class="mega-index">0{i + 1} / GTCA</span><h2>{group.label}</h2><p>{group.intro}</p></div><div class="mega-links">{group.links.map(([label, path, copy]) => <a class="mega-link" href={root + path}><span class="mega-link-title">{label}<span aria-hidden="true">↗</span></span><span class="mega-link-copy">{copy}</span></a>)}</div></div>
 </div>)}
 <a class="nav-cta" href="https://github.com/zharia/GTCA">Repository <span>↗</span></a>
 </nav>
