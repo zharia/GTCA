@@ -104,12 +104,11 @@ def objectivesDiverge {Agent State : Type}
     (m.objective b state ∧ ¬ m.objective a state)
 
 /--
-The agents retain viable future agency at a state structurally reachable from
-the current state. Agent knowledge and execution do not gate this structural
-classification. This is a deliberately minimal, model-relative criterion, not
-the final universal GTCA criterion.
+Endpoint co-viability: some structurally reachable state is declared viable
+for both agents. This is a useful baseline test, but is not by itself the
+trajectory-level GTCA compatibility criterion.
 -/
-def compatible {Agent State : Type}
+def endpointCoViable {Agent State : Type}
     (m : Model Agent State) (a b : Agent) (current : State) : Prop :=
   ∃ future,
     Reachable m.structuralStep current future ∧
