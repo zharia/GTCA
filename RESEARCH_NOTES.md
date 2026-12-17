@@ -185,3 +185,11 @@ No universal agency scalar, exhaustive taxonomy, additional foundational layer o
 - Proved counterexamples showing divergent objectives can remain compatible and aligned objectives can be incompatible; also proved that a structural possibility can remain unknown to an agent.
 - Added a dedicated GitHub Actions build and linked the application from the README, Fundamental Theory and roadmap.
 - The formal model is a test surface for the core semantics, not a universal compatibility theorem, empirical certificate, geometric formalisation or completed agency functional.
+
+
+### 2026-12-18 — Existential compatibility counterexample
+
+- Added a Lean countermodel in which both agents are viable at a jointly reachable intermediate state, satisfying the current existential compatibility predicate.
+- Proved that every immediate joint successor of that witness is non-viable for both agents.
+- This establishes that the current predicate cannot, by itself, support a claim of persistent compatibility or guaranteed preservation of future agency.
+- The result does not introduce a new theoretical dimension. It exposes a quantifier/horizon gap in the existing formal criterion. Any revision must be grounded in the thesis's existing commitment to viable future agency.
