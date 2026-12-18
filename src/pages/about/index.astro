@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const root = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+---
+<BaseLayout title="About Craig Peacock" description="Craig Peacock, South African business executive and independent researcher developing the Geometric Theory of Compatible Agency." active="research">
+<section class="page-hero">
+  <div class="container">
+    <div class="eyebrow">The researcher / the ideas behind GTCA</div>
+    <h1>Craig Peacock.<br /><em>Curiosity with a rigorous edge.</em></h1>
+    <p>Business executive, independent researcher and originator of the Geometric Theory of Compatible Agency — a framework built around one deceptively simple question: can difference remain navigable?</p>
+  </div>
+</section>
+<section class="page-body">
+  <div class="content-grid">
+    <nav class="side-index" aria-label="On this page">
+      <a href="#profile">Profile</a>
+      <a href="#interests">Intellectual interests</a>
+      <a href="#origin">Where GTCA came from</a>
+      <a href="#development">How the theory developed</a>
+      <a href="#approach">Research philosophy</a>
+    </nav>
+    <article class="article">
+      <div class="crumb">GTCA / ABOUT THE RESEARCHER</div>
+      <h2 id="profile">A broad field of inquiry</h2>
+      <p>Craig Peacock is a South African business executive and independent researcher whose interests range across technology, mathematics, complex systems and philosophy. His work on GTCA brings an executive's concern with real-world systems and consequences into conversation with a sustained interest in formal structure, agency and the nature of possibility.</p>
+      <p>His intellectual interests include higher-dimensional systems, artificial life, emergent behaviour, robotics, scientific observability, metaphysics and the history of personal computing. An enduring fascination with the ingenuity of early-1990s computers sits comfortably alongside questions about contemporary autonomous systems: both invite close attention to what a system can do, what constrains it, and what becomes possible when its architecture changes.</p>
+      <p>GTCA is an independent research undertaking. The project is developed through its public research repository, mathematical notes, formal models and worked applications; this profile does not imply an academic post or institutional affiliation.</p>
+
+      <h2 id="interests">The questions that hold his attention</h2>
+      <ul>
+        <li><strong>Complexity and emergence:</strong> how local interactions produce collective behaviour, and when the collective rather than the individual is the right level of analysis.</li>
+        <li><strong>Mathematics and higher-dimensional systems:</strong> how geometry, topology, dynamics and reachability describe structures that ordinary intuition can miss.</li>
+        <li><strong>Artificial life, AI and robotics:</strong> how autonomous entities act, adapt and interact inside shared environments.</li>
+        <li><strong>Computing and systems architecture:</strong> the relationship between elegant abstractions, constrained resources and practical capability.</li>
+        <li><strong>Metaphysics and observability:</strong> what can be said about a system beyond what a particular observer can currently identify or measure.</li>
+      </ul>
+
+      <h2 id="origin">The question from which GTCA took shape</h2>
+      <p>GTCA is organised around a distinction that is easy to overlook: <strong>agreement is not the same thing as compatibility.</strong> Two agents can share an objective and still obstruct one another. Conversely, two agents can pursue different objectives without making one another's futures impossible.</p>
+      <p>The motivating question is therefore not simply how to make agents agree, converge or compromise. It is whether distinct agents can act within a shared system while retaining sufficient viable future agency for their interaction to remain compatible.</p>
+      <p>A narrow passage offers the simplest illustration. Two travellers approach from opposite directions, each with a different destination. Their problem is not that they want different things; it is that the structure of the passage may prevent both from proceeding. A passing bay, a change in timing or a redesigned route can make their different journeys jointly navigable without requiring either traveller to abandon a destination.</p>
+      <p>This image is an accessible expression of the theory's central problem, not a claim that GTCA originated in one documented incident or single moment of inspiration. Its broader motivation is to examine the structure of interaction: how constraints and actions open, preserve or eliminate the meaningful futures available to others.</p>
+
+      <h2 id="development">From conceptual proposition to GTCA 4.4</h2>
+      <p>The theory has been developed iteratively. Its successive formulations have sought to make the central proposition more precise, expose hidden assumptions and distinguish what the framework can establish from what remains conjectural.</p>
+      <div class="principles">
+        <div class="principle"><small>01 / THE CENTRAL DISTINCTION</small><h3>Beyond alignment</h3><p>Compatibility was framed as navigability through a shared possibility space, rather than similarity of objectives or the achievement of consensus.</p></div>
+        <div class="principle"><small>02 / FORMAL REFINEMENT</small><h3>GTCA 4.1–4.3</h3><p>Earlier formulations were progressively examined against mathematical, computational, control-theoretic, epistemic, topological and physical objections.</p></div>
+        <div class="principle"><small>03 / CURRENT THESIS</small><h3>GTCA 4.4 · August 2026</h3><p>The revised thesis consolidated those refinements, made the limits of individual-agent modelling explicit, and narrowed the framework's claims.</p></div>
+        <div class="principle"><small>04 / FORMAL TESTING</small><h3>Lean and worked applications</h3><p>A dependency-free Lean 4 formalisation tests a bounded semantic core. A single-lane robotics example explores whether distinct agents can navigate a shared constraint while retaining viable routes.</p></div>
+      </div>
+      <p>The development has also involved deciding what <em>not</em> to claim. GTCA is not offered as a universal theory of cooperation, fairness, welfare, consensus or safety. Pairwise compatibility does not prove collective compatibility; a mathematical proof does not establish empirical adequacy; and a structurally viable route is not automatically fair, desirable or executable.</p>
+
+      <h2 id="approach">A research philosophy: make the claim earn its keep</h2>
+      <p>The project favours explicit assumptions, bounded claims, counterexamples and reproducible formal work over rhetorical grandeur. A mathematical expression is not evidence merely because it looks sophisticated. A model must state its system boundary, abstractions, dynamics, constraints and viability criteria; a result must not be made to say more than those foundations support.</p>
+      <p>That discipline is especially important for a theory concerned with possibility. Structural possibilities may exist whether or not an agent knows of them; knowledge does not itself confer authority or the means to act. GTCA therefore keeps structural possibility, epistemic access and operational access distinct rather than collapsing the world into what an observer happens to know.</p>
+      <div class="callout"><strong>The guiding proposition</strong>Compatibility is not alignment. It is navigable difference.</div>
+      <p>GTCA remains an active research programme. Its concepts, formal results, open questions and limitations are documented in the <a href={root+'research/'}>research programme</a> and the <a href="https://github.com/zharia/GTCA/blob/main/GTCA_4.4_Revised_Thesis.md">GTCA 4.4 revised thesis</a>.</p>
+      <a class="card-link" href="https://github.com/zharia/GTCA">Explore the GTCA research repository <span>↗</span></a>
+    </article>
+  </div>
+</section>
+</BaseLayout>
