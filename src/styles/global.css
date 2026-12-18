@@ -56,3 +56,25 @@
  .nav-group:nth-of-type(2) .mega-menu{left:-315px;right:auto}
  .nav-group:nth-of-type(3) .mega-menu{right:-150px}
 }
+
+/* GTCA structural criterion */
+.gtca-equation-section{margin:58px 0 64px}
+.gtca-equation-panel{position:relative;overflow:hidden;padding:clamp(28px,5vw,58px);background:radial-gradient(ellipse at 85% 10%,rgba(61,140,255,.18),transparent 42%),linear-gradient(135deg,#071321,#102944 70%,#0a1b2c);color:#eef6ff;border:1px solid rgba(141,225,231,.24);box-shadow:0 24px 70px rgba(7,19,33,.16)}
+.gtca-equation-panel:before{content:'';position:absolute;inset:12px;border:1px solid rgba(255,255,255,.07);pointer-events:none}
+.gtca-equation-kicker{position:relative;margin-bottom:28px;color:#8de1e7;font:10px var(--mono);letter-spacing:.19em}
+.gtca-equation{position:relative;display:grid;gap:12px;padding:0 0 8px;font:clamp(22px,3.4vw,43px)/1.5 Georgia,'Times New Roman',serif;letter-spacing:-.035em;white-space:nowrap;overflow-x:auto;scrollbar-color:#3d8cff #102944;scrollbar-width:thin}
+.gtca-equation-line{min-height:1.45em}
+.gtca-equation sub{font-size:.58em;vertical-align:-.28em;letter-spacing:0}
+.gtca-equation .eq-name{font-style:italic;color:#d4f17b}
+.gtca-equation .eq-op{color:#8de1e7;padding:0 .12em}
+.eq-route{position:relative;display:inline-block;margin:0 .16em;padding:0 .15em;color:#d4f17b}
+.eq-route sup{position:absolute;top:-.42em;left:50%;font-size:.5em}
+.eq-route small{position:absolute;bottom:-.92em;left:50%;transform:translateX(-50%);font:9px var(--mono);letter-spacing:.02em;color:#8de1e7;white-space:nowrap}
+.gtca-equation-caption{position:relative;margin:34px 0 0;max-width:850px;color:#b5c5d5;font-size:13px;line-height:1.7}
+.gtca-equation-foot{position:relative;margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.13);color:#91a9c0;font:9px var(--mono);letter-spacing:.16em}
+.gtca-equation-legend{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 22px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
+.gtca-equation-legend>div{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:10px}
+.gtca-equation-legend strong{color:#d4f17b;font:italic 15px Georgia,serif;white-space:nowrap}
+.gtca-equation-legend span{color:#aabacc;font-size:11px;line-height:1.5}
+@media(max-width:700px){.gtca-equation-legend{grid-template-columns:repeat(2,minmax(0,1fr))}.gtca-equation{font-size:23px;gap:10px}.gtca-equation-panel{padding:26px 22px}.gtca-equation-panel:before{inset:7px}}
+@media(prefers-reduced-motion:reduce){.gtca-equation-panel{scroll-behavior:auto}}
